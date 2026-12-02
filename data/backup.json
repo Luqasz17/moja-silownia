@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-02T14:45:34.005Z",
+  "exportedAt": "2026-12-02T14:45:51.959Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -2603,6 +2603,187 @@
               {
                 "reps": "12",
                 "weight": "20",
+                "isCompleted": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1796222747886",
+        "timestamp": 1796222747886,
+        "date": "02.12.2026",
+        "planName": "FBW B",
+        "exercises": [
+          {
+            "name": "Wyciskanie hantli na ławce + 30* RIR1",
+            "notes": "bylo rir 1 spokojnie",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": "20",
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "20",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Wyciskanie francuskie hantlami na ławce skośnej RIR1",
+            "notes": "bylo rir 1",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": "14",
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "14",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "14",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "14",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Uginanie młotkowe z hantlami stojąc RIR0",
+            "notes": "rir 1/2",
+            "targetSets": 3,
+            "targetReps": 8,
+            "targetWeight": "14",
+            "sets": [
+              {
+                "reps": "8",
+                "weight": "14",
+                "isCompleted": true
+              },
+              {
+                "reps": "8",
+                "weight": "14",
+                "isCompleted": true
+              },
+              {
+                "reps": "8",
+                "weight": "14",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Odwrotne rozpiętki w oparciu o ławkę skośną RIR0",
+            "notes": "niestety tylko do polowy mogę podnieść rece także chyba jednak sporo za dużo kilogramów ",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": "10",
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "10",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "10",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "10",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Rumuński martwy ciąg RIR2",
+            "notes": "bylo rir2",
+            "targetSets": 4,
+            "targetReps": 10,
+            "targetWeight": "57",
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "57",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "57",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "57",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "57",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Przyciąganie drążka wyciągu dolnego RIR 1",
+            "notes": "spokojne rir 1/2",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": "35",
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "35",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "35",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "35",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Allahy na wyciągu górnym RIR0",
+            "notes": "40kg nie dalem rady ani razu, reszta jak widać na rir 0",
+            "targetSets": 3,
+            "targetReps": 12,
+            "targetWeight": 40,
+            "sets": [
+              {
+                "reps": "18",
+                "weight": "30",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "35",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "35",
                 "isCompleted": true
               }
             ]
