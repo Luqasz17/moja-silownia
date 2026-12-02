@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-02T14:49:47.976Z",
+  "exportedAt": "2026-12-02T14:49:54.713Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -210,7 +210,7 @@
             "name": "Rumuński martwy ciąg RIR2",
             "targetWeight": 58,
             "sets": 4,
-            "reps": 10
+            "reps": 8
           },
           {
             "id": "1794871710311",
