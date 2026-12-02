@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-02T14:48:01.255Z",
+  "exportedAt": "2026-12-02T14:48:32.075Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -180,9 +180,9 @@
           {
             "id": "1794871496187",
             "name": "Wyciskanie hantli na ławce + 30* RIR1",
-            "targetWeight": "20",
+            "targetWeight": 22,
             "sets": 3,
-            "reps": 10
+            "reps": 8
           },
           {
             "id": "1794871625976",
