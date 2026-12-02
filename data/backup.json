@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-02T14:49:00.190Z",
+  "exportedAt": "2026-12-02T14:49:22.749Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -201,9 +201,9 @@
           {
             "id": "1794871544412",
             "name": "Odwrotne rozpiętki w oparciu o ławkę skośną RIR0",
-            "targetWeight": "10",
+            "targetWeight": 9,
             "sets": 3,
-            "reps": 10
+            "reps": 12
           },
           {
             "id": "1794871663237",
