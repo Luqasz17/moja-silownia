@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-02T14:49:54.713Z",
+  "exportedAt": "2026-12-02T14:50:10.005Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -217,7 +217,7 @@
             "name": "Przyciąganie drążka wyciągu dolnego RIR 1",
             "targetWeight": "35",
             "sets": 3,
-            "reps": 10
+            "reps": 12
           },
           {
             "id": "1794871833987",
