@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-02T13:02:24.693Z",
+  "exportedAt": "2026-12-02T13:03:19.642Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -238,7 +238,7 @@
             "name": "Wyciskanie sztangi płasko z pauzą RIR2",
             "targetWeight": "52",
             "sets": 3,
-            "reps": 8
+            "reps": 9
           },
           {
             "id": "1794872161532",
