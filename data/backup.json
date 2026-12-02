@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-02T14:50:10.005Z",
+  "exportedAt": "2026-12-02T14:50:27.187Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -222,7 +222,7 @@
           {
             "id": "1794871833987",
             "name": "Allahy na wyciągu górnym RIR0",
-            "targetWeight": 40,
+            "targetWeight": 35,
             "sets": 3,
             "reps": 12
           }
