@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-02T13:05:59.527Z",
+  "exportedAt": "2026-12-02T13:23:04.156Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -179,7 +179,7 @@
         "exercises": [
           {
             "id": "1794871496187",
-            "name": "Wyciskanie hantli na ławce skośnej + RIR1",
+            "name": "Wyciskanie hantli na ławce + 30* RIR1",
             "targetWeight": "20",
             "sets": 3,
             "reps": 10
@@ -2667,6 +2667,8 @@
         "count": "4"
       }
     ],
-    "reminderNote": "Cel sylwetkowy: Zbicie pasa z 92 cm w okolice 83–85 cm (waga docelowa ~75–77 kg) przy zachowaniu obwodów klatki (109 cm) i ramion (37 cm).\n\nKroki i dieta: Sztywne minimum 8 000 kroków dziennie każdego dnia (podniesienie z obecnych 4 355 kroków/dobę). Bez ważenia jedzenia i aplikacji – pilnujesz 140–160 g białka dziennie, zero kalorii płynnych i brak podjadania. Co 14 dni mierzysz pas rano na czczo; jeśli przez 2 tygodnie pas nie spadnie, ucinasz jedną porcję węglowodanów lub tłuszczu o 1/3.\n\nSystem treningowy: FBW A / B / C (3 treningi w tygodniu, minimum 48 h przerwy). Brak superserii – robisz każde ćwiczenie po kolei, pełnymi seriami, z przerwami 2–2,5 min w głównych bojach i 90 s w mniejszych ćwiczeniach.\n\nWyrównanie asymetrii pleców: Wszystkie ćwiczenia na plecy wykonujesz oburącz (drążek wyciągu oraz sztanga, a po montażu dolnego wyciągu – przyciąganie drążka wyciągu dolnego oburącz)."
+    "reminderNote": "Cel sylwetkowy: Zbicie pasa z 92 cm w okolice 83–85 cm (waga docelowa ~75–77 kg) przy zachowaniu obwodów klatki (109 cm) i ramion (37 cm).\n\nKroki i dieta: Sztywne minimum 8 000 kroków dziennie każdego dnia (podniesienie z obecnych 4 355 kroków/dobę). Bez ważenia jedzenia i aplikacji – pilnujesz 140–160 g białka dziennie, zero kalorii płynnych i brak podjadania. Co 14 dni mierzysz pas rano na czczo; jeśli przez 2 tygodnie pas nie spadnie, ucinasz jedną porcję węglowodanów lub tłuszczu o 1/3.\n\nSystem treningowy: FBW A / B / C (3 treningi w tygodniu, minimum 48 h przerwy). Brak superserii – robisz każde ćwiczenie po kolei, pełnymi seriami, z przerwami 2–2,5 min w głównych bojach i 90 s w mniejszych ćwiczeniach.\n\nWyrównanie asymetrii pleców: Wszystkie ćwiczenia na plecy wykonujesz oburącz (drążek wyciągu oraz sztanga, a po montażu dolnego wyciągu – przyciąganie drążka wyciągu dolnego oburącz).",
+    "restSets": 120,
+    "restExercises": 120
   }
 }
