@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-02T14:50:27.187Z",
+  "exportedAt": "2026-12-05T14:17:20.112Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -248,25 +248,18 @@
             "reps": 12
           },
           {
-            "id": "1794872282278",
-            "name": "Uginanie ramion z drążkiem wyciągu RIR0",
-            "targetWeight": "20",
-            "sets": 3,
-            "reps": 10
-          },
-          {
-            "id": "1794872207795",
-            "name": "Wznosy bokiem z linką RIR0",
-            "targetWeight": "7",
-            "sets": 3,
-            "reps": 12
-          },
-          {
             "id": "1794872071855",
             "name": "Ściąganie na górnym wąsko podchwytem RIR1",
             "targetWeight": 40,
             "sets": 3,
             "reps": 10
+          },
+          {
+            "id": "1794872332216",
+            "name": "Prostowanie ramion na wyciągu górnym RIR0",
+            "targetWeight": "20",
+            "sets": 3,
+            "reps": 12
           },
           {
             "id": "1794872384080",
@@ -276,9 +269,16 @@
             "reps": 12
           },
           {
-            "id": "1794872332216",
-            "name": "Prostowanie ramion na wyciągu górnym RIR0",
+            "id": "1794872282278",
+            "name": "Uginanie ramion z drążkiem wyciągu RIR0",
             "targetWeight": "20",
+            "sets": 3,
+            "reps": 10
+          },
+          {
+            "id": "1794872207795",
+            "name": "Wznosy bokiem z linką lub hantlem RIR0",
+            "targetWeight": "7",
             "sets": 3,
             "reps": 12
           }
@@ -2784,6 +2784,182 @@
               {
                 "reps": "12",
                 "weight": "35",
+                "isCompleted": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1796479922867",
+        "timestamp": 1796479922867,
+        "date": "05.12.2026",
+        "planName": "FBW C",
+        "exercises": [
+          {
+            "name": "Wyciskanie sztangi płasko z pauzą RIR2",
+            "notes": "na zero było",
+            "targetSets": 3,
+            "targetReps": 9,
+            "targetWeight": "52",
+            "sets": [
+              {
+                "reps": "9",
+                "weight": "52",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "52",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "52",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Wyprosty nóg na maszynie RIR0",
+            "notes": "Nie udalo sie zalozyc 40kg przez braki sprzetowe",
+            "targetSets": 3,
+            "targetReps": 12,
+            "targetWeight": "40",
+            "sets": [
+              {
+                "reps": "15",
+                "weight": "30",
+                "isCompleted": true
+              },
+              {
+                "reps": "15",
+                "weight": "30",
+                "isCompleted": true
+              },
+              {
+                "reps": "15",
+                "weight": "30",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Ściąganie na górnym wąsko podchwytem RIR1",
+            "notes": "upadek",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": 40,
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "40",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "40",
+                "isCompleted": true
+              },
+              {
+                "reps": "8",
+                "weight": "40",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Prostowanie ramion na wyciągu górnym RIR0",
+            "notes": "upadek",
+            "targetSets": 3,
+            "targetReps": 12,
+            "targetWeight": "20",
+            "sets": [
+              {
+                "reps": "12",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "20",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Allahy na wyciągu górnym RIR0",
+            "notes": "40 za duzo nawet na jedno powtórzenie a 30 jednak minimalnie za lekko",
+            "targetSets": 3,
+            "targetReps": 12,
+            "targetWeight": 40,
+            "sets": [
+              {
+                "reps": "12",
+                "weight": "30",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "30",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "30",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Uginanie ramion z drążkiem wyciągu RIR0",
+            "notes": "upadek",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": "20",
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "8",
+                "weight": "20",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Wznosy bokiem z hantlem RIR0",
+            "notes": "6 kg nadal ciezkie przy 7 kg nie prawidłowa technika, trzeba jeszcze zmniejszyć kg lub powtórzenia",
+            "targetSets": 3,
+            "targetReps": 12,
+            "targetWeight": "7",
+            "sets": [
+              {
+                "reps": "12",
+                "weight": "7",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "7",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "6",
                 "isCompleted": true
               }
             ]
