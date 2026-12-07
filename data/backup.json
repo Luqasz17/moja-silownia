@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-07T18:10:45.586Z",
+  "exportedAt": "2026-12-07T18:10:55.718Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -140,7 +140,7 @@
             "name": "Przysiady bułgarskie z hantlami RIR2",
             "targetWeight": "20",
             "sets": 4,
-            "reps": 8
+            "reps": 9
           },
           {
             "id": "1794871304156",
