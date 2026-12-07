@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-07T18:11:14.241Z",
+  "exportedAt": "2026-12-07T18:11:28.912Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -161,7 +161,7 @@
             "name": "Ściąganie na górnym szeroko RIR1",
             "targetWeight": 40,
             "sets": 3,
-            "reps": 8
+            "reps": 9
           },
           {
             "id": "1794871348469",
