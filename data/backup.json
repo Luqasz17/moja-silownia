@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-07T18:10:25.976Z",
+  "exportedAt": "2026-12-07T18:10:45.586Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -131,9 +131,9 @@
           {
             "id": "1794871044821",
             "name": "Rozpiętki z hantlami płasko RIR0",
-            "targetWeight": "14",
+            "targetWeight": 15,
             "sets": 3,
-            "reps": 12
+            "reps": 10
           },
           {
             "id": "1794871218599",
