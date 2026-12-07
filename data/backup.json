@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-07T18:10:55.718Z",
+  "exportedAt": "2026-12-07T18:11:03.788Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -147,7 +147,7 @@
             "name": "Uginanie przedramion hantlami stojąc RIR0",
             "targetWeight": "12",
             "sets": 3,
-            "reps": 11
+            "reps": 12
           },
           {
             "id": "1794871264463",
