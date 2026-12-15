@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T18:22:48.088Z",
+  "exportedAt": "2026-12-15T18:23:02.794Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -196,14 +196,18 @@
             "name": "Rumuński martwy ciąg RIR2",
             "targetWeight": 59,
             "sets": 4,
-            "reps": 9
+            "reps": 9,
+            "exerciseType": "compound",
+            "equipmentId": "1792496681666"
           },
           {
             "id": "1794871496187",
             "name": "Wyciskanie hantli na ławce + 30* RIR1",
             "targetWeight": 22,
             "sets": 3,
-            "reps": 8
+            "reps": 8,
+            "exerciseType": "compound",
+            "equipmentId": "1792496688936"
           },
           {
             "id": "1794871625976",
