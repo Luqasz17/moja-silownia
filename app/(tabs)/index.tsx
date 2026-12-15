@@ -26,6 +26,14 @@ interface Exercise {
   targetWeight: string | number;
   sets: number;
   reps: number;
+  exerciseType?: 'compound' | 'isolated';
+  equipmentId?: string;
+}
+
+interface BarbellOption {
+  id: string;
+  name: string;
+  weight: string;
 }
 
 interface Plan {
@@ -54,6 +62,9 @@ export default function HomeScreen() {
   const [newWeight, setNewWeight] = useState('');
   const [newSets, setNewSets] = useState('');
   const [newReps, setNewReps] = useState('');
+  const [newExerciseType, setNewExerciseType] = useState<'compound' | 'isolated'>('compound');
+  const [newEquipmentId, setNewEquipmentId] = useState<string>('');
+  const [availableEquipment, setAvailableEquipment] = useState<BarbellOption[]>([]);
 
   const [reminderNote, setReminderNote] = useState("");
 
@@ -64,6 +75,12 @@ export default function HomeScreen() {
 
   // Szybka edycja & Zmiana kolejności
   const [quickEditExercise, setQuickEditExercise] = useState<Exercise | null>(null);
+  const [qeName, setQeName] = useState('');
+  const [qeSets, setQeSets] = useState('');
+  const [qeReps, setQeReps] = useState('');
+  const [qeWeight, setQeWeight] = useState('');
+  const [qeType, setQeType] = useState<'compound' | 'isolated'>('compound');
+  const [qeEquipmentId, setQeEquipmentId] = useState<string>('');
   const [isReorderMode, setIsReorderMode] = useState(false);
   const [highlightedExerciseId, setHighlightedExerciseId] = useState<string | null>(null);
   const [activeDragIndex, setActiveDragIndex] = useState<number | null>(null);
@@ -73,6 +90,9 @@ export default function HomeScreen() {
 
   const activePlanIdRef = useRef(activePlanId);
   activePlanIdRef.current = activePlanId;
+
+  const currentActiveWorkoutIdRef = useRef(currentActiveWorkoutId);
+  currentActiveWorkoutIdRef.current = currentActiveWorkoutId;
 
   const containerRef = useRef<any>(null);
   const containerPageYRef = useRef<number>(0);
@@ -111,7 +131,15 @@ export default function HomeScreen() {
         try {
           const savedPlans = await AsyncStorage.getItem('workoutPlans');
           const activeWorkout = await AsyncStorage.getItem('activeWorkoutId');
+          const savedBarbells = await AsyncStorage.getItem('barbells');
           setCurrentActiveWorkoutId(activeWorkout);
+
+          const parsedBarbells: BarbellOption[] = savedBarbells ? JSON.parse(savedBarbells) : [];
+          setAvailableEquipment([
+            ...parsedBarbells,
+            { id: 'machine_double', name: 'Obustronnie (0 kg)', weight: '0' },
+            { id: 'machine_single', name: 'Jednostronnie (0 kg)', weight: '0' },
+          ]);
 
           if (savedPlans) {
             const parsed = JSON.parse(savedPlans);
@@ -266,12 +294,14 @@ export default function HomeScreen() {
       return;
     }
 
-    const exerciseData = {
+    const exerciseData: Exercise = {
       id: editingExerciseId ? editingExerciseId : Date.now().toString(),
       name: newName,
       targetWeight: newWeight,
       sets: parseInt(newSets, 10),
-      reps: parseInt(newReps, 10)
+      reps: parseInt(newReps, 10),
+      exerciseType: newExerciseType,
+      equipmentId: newEquipmentId || undefined,
     };
 
     const updatedPlans = plans.map(p => {
@@ -321,6 +351,8 @@ export default function HomeScreen() {
     setIsCreatingExercise(false);
     setEditingExerciseId(null);
     setNewName(''); setNewWeight(''); setNewSets(''); setNewReps('');
+    setNewExerciseType('compound');
+    setNewEquipmentId('');
   };
 
   const findIndexAtY = (y: number, count: number) => {
@@ -403,6 +435,9 @@ export default function HomeScreen() {
           activeDragIndexRef.current = null;
           setActiveDragIndex(null);
           savePlans(plansRef.current);
+          if (activePlanIdRef.current && activePlanIdRef.current === currentActiveWorkoutIdRef.current) {
+            AsyncStorage.removeItem('ongoingWorkoutState');
+          }
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
           setTimeout(updateContainerPageY, 80);
         },
@@ -414,39 +449,68 @@ export default function HomeScreen() {
     []
   );
 
-  const adjustQuickEdit = async (field: 'sets' | 'reps' | 'targetWeight', delta: number) => {
-    if (!quickEditExercise || !activePlanId) return;
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+  const openQuickEdit = (exercise: Exercise) => {
+    setQuickEditExercise(exercise);
+    setQeName(exercise.name);
+    setQeSets(String(exercise.sets));
+    setQeReps(String(exercise.reps));
+    setQeWeight(String(exercise.targetWeight));
+    setQeType(exercise.exerciseType || 'compound');
+    setQeEquipmentId(exercise.equipmentId || '');
+  };
 
-    let updatedEx: Exercise | null = null;
+  const saveQuickEdit = async () => {
+    if (!quickEditExercise || !activePlanId) return;
+    const trimmedName = qeName.trim();
+    if (!trimmedName) {
+      Alert.alert("Błąd", "Nazwa ćwiczenia nie może być pusta.");
+      return;
+    }
+    const parsedSets = Math.max(1, parseInt(qeSets, 10) || 1);
+    const parsedReps = Math.max(1, parseInt(qeReps, 10) || 1);
+    const parsedWeight = Math.max(0, parseFloat(qeWeight.replace(',', '.')) || 0);
+
     const updatedPlans = plans.map(p => {
       if (p.id !== activePlanId) return p;
       return {
         ...p,
-        exercises: p.exercises.map(e => {
-          if (e.id !== quickEditExercise.id) return e;
-          if (field === 'sets') {
-            const newVal = Math.max(1, (Number(e.sets) || 1) + delta);
-            updatedEx = { ...e, sets: newVal };
-          } else if (field === 'reps') {
-            const newVal = Math.max(1, (Number(e.reps) || 1) + delta);
-            updatedEx = { ...e, reps: newVal };
-          } else {
-            const cur = parseFloat(String(e.targetWeight).replace(',', '.')) || 0;
-            const newVal = Math.max(0, parseFloat((cur + delta).toFixed(2)));
-            updatedEx = { ...e, targetWeight: newVal };
-          }
-          return updatedEx;
-        }),
+        exercises: p.exercises.map(e =>
+          e.id === quickEditExercise.id
+            ? {
+                ...e,
+                name: trimmedName,
+                sets: parsedSets,
+                reps: parsedReps,
+                targetWeight: parseFloat(parsedWeight.toFixed(2)),
+                exerciseType: qeType,
+                equipmentId: qeEquipmentId || undefined,
+              }
+            : e
+        ),
       };
     });
 
-    if (updatedEx) {
-      setQuickEditExercise(updatedEx);
-      savePlans(updatedPlans);
-      if (activePlanId === currentActiveWorkoutId) {
-        await AsyncStorage.removeItem('ongoingWorkoutState');
-      }
+    setQuickEditExercise(null);
+    savePlans(updatedPlans);
+    if (activePlanId === currentActiveWorkoutId) {
+      await AsyncStorage.removeItem('ongoingWorkoutState');
+    }
+  };
+
+  const adjustQuickEdit = (field: 'sets' | 'reps' | 'targetWeight', delta: number) => {
+    if (!quickEditExercise) return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+
+    if (field === 'sets') {
+      const newVal = Math.max(1, (parseInt(qeSets, 10) || 1) + delta);
+      setQeSets(String(newVal));
+    } else if (field === 'reps') {
+      const newVal = Math.max(1, (parseInt(qeReps, 10) || 1) + delta);
+      setQeReps(String(newVal));
+    } else {
+      const cur = parseFloat(qeWeight.replace(',', '.')) || 0;
+      const newVal = Math.max(0, parseFloat((cur + delta).toFixed(2)));
+      setQeWeight(String(newVal));
     }
   };
 
@@ -501,7 +565,7 @@ export default function HomeScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView style={styles.container} scrollEnabled={!isReorderMode} keyboardShouldPersistTaps="handled">
+        <ScrollView style={styles.container} scrollEnabled={activeDragIndex === null} keyboardShouldPersistTaps="handled">
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
             <Text style={styles.headerTitle}>Moje plany</Text>
             <TouchableOpacity onPress={showReminder} style={{ backgroundColor: colors.cardSecondary, padding: 10, borderRadius: 20 }}>
@@ -544,18 +608,28 @@ export default function HomeScreen() {
                     </Text>
                   </TouchableOpacity>
                 ))}
+
+                <TouchableOpacity
+                  style={styles.plusIconBtn}
+                  onPress={() => setIsCreatingPlan(true)}
+                  activeOpacity={0.7}
+                >
+                  <Text style={styles.plusIconText}>+</Text>
+                </TouchableOpacity>
              </ScrollView>
              
-             {isCreatingPlan ? (
-               <View style={styles.addPlanRow}>
-                  <TextInput style={styles.planInput} placeholder="Nazwa (np. Push)" placeholderTextColor={colors.textMuted} value={newPlanName} onChangeText={setNewPlanName} autoFocus={true} />
-                  <TouchableOpacity style={styles.addPlanBtn} onPress={addPlan}><Text style={styles.addPlanBtnText}>Zapisz</Text></TouchableOpacity>
-                  <TouchableOpacity style={styles.cancelPlanBtn} onPress={() => { setIsCreatingPlan(false); setNewPlanName(''); setEditingPlanId(null); }}><Text style={styles.cancelPlanBtnText}>X</Text></TouchableOpacity>
+             {isCreatingPlan && (
+               <View style={styles.addPlanCard}>
+                  <TextInput style={styles.planInput} placeholder="Nazwa nowego planu (np. Push)" placeholderTextColor={colors.textMuted} value={newPlanName} onChangeText={setNewPlanName} autoFocus={true} />
+                  <View style={styles.modalFooterRow}>
+                    <TouchableOpacity style={styles.modalCancelButton} onPress={() => { setIsCreatingPlan(false); setNewPlanName(''); setEditingPlanId(null); }}>
+                      <Text style={styles.modalCancelButtonText}>Anuluj</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.modalSaveButton} onPress={addPlan}>
+                      <Text style={styles.modalDoneButtonText}>Zapisz</Text>
+                    </TouchableOpacity>
+                  </View>
                </View>
-             ) : (
-               <TouchableOpacity style={styles.showCreateBtn} onPress={() => setIsCreatingPlan(true)}>
-                 <Text style={styles.showCreateBtnText}>+ Stwórz nowy plan</Text>
-               </TouchableOpacity>
              )}
           </View>
 
@@ -565,8 +639,17 @@ export default function HomeScreen() {
             <>
               <View style={styles.listSection}>
                 <View style={styles.planTitleRow}>
-                  <Text style={styles.sectionTitle}>Plan: {activePlan.name}</Text>
-                  {isCurrentlyWorkedOut && <View style={styles.activeBadgeSmall}><Text style={styles.activeBadgeSmallText}>AKTYWNY</Text></View>}
+                  <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
+                    <Text style={styles.sectionTitle}>Plan: {activePlan.name}</Text>
+                    {isCurrentlyWorkedOut && <View style={styles.activeBadgeSmall}><Text style={styles.activeBadgeSmallText}>AKTYWNY</Text></View>}
+                  </View>
+                  <TouchableOpacity
+                    style={styles.plusIconBtnSmall}
+                    onPress={() => setIsCreatingExercise(true)}
+                    activeOpacity={0.7}
+                  >
+                    <Text style={styles.plusIconText}>+</Text>
+                  </TouchableOpacity>
                 </View>
 
                 {isReorderMode && (
@@ -592,9 +675,7 @@ export default function HomeScreen() {
                 ) : (
                   <View
                     ref={containerRef}
-                    pointerEvents={isReorderMode ? "box-only" : "auto"}
                     onLayout={updateContainerPageY}
-                    {...(isReorderMode ? reorderPanResponder.panHandlers : {})}
                   >
                     {activePlan.exercises.map((exercise, index) => (
                       <View
@@ -606,14 +687,14 @@ export default function HomeScreen() {
                           styles.exerciseRow,
                           isReorderMode && styles.exerciseRowReorder,
                           activeDragIndex === index && styles.exerciseRowDragging,
-                          highlightedExerciseId === exercise.id && !activeDragIndex && styles.exerciseRowHighlighted,
+                          highlightedExerciseId === exercise.id && activeDragIndex === null && styles.exerciseRowHighlighted,
                         ]}
                       >
                         <TouchableOpacity
                           activeOpacity={isReorderMode ? 1 : 0.7}
                           onLongPress={() => {
                             if (!isReorderMode) {
-                              setQuickEditExercise(exercise);
+                              openQuickEdit(exercise);
                               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                             }
                           }}
@@ -622,38 +703,81 @@ export default function HomeScreen() {
                         >
                           <View style={styles.exerciseInfo}>
                             <Text style={styles.exerciseName}>{index + 1}. {exercise.name}</Text>
-                            <Text style={styles.exerciseDetails}>{exercise.sets} serie × {exercise.reps} powt. | {exercise.targetWeight} kg</Text>
+                            <Text style={styles.exerciseDetails}>
+                              {exercise.sets} serie × {exercise.reps} powt. | {exercise.targetWeight} kg · {exercise.exerciseType === 'isolated' ? 'Izolowane' : 'Wielostawowe'}
+                            </Text>
                           </View>
                         </TouchableOpacity>
+                        {isReorderMode && (
+                          <View
+                            {...reorderPanResponder.panHandlers}
+                            style={styles.dragHandleBox}
+                          >
+                            <Text style={styles.dragHandleIcon}>☰</Text>
+                          </View>
+                        )}
                       </View>
                     ))}
                   </View>
                 )}
               </View>
 
-              {isCreatingExercise ? (
+              {isCreatingExercise && (
                 <View style={styles.card}>
-                  <View style={styles.cardHeader}>
-                    <Text style={styles.cardTitle}>{editingExerciseId ? "Edytuj ćwiczenie" : "Nowe ćwiczenie"}</Text>
-                    <TouchableOpacity onPress={cancelExerciseForm}><Text style={styles.closeCardText}>X</Text></TouchableOpacity>
-                  </View>
+                  <Text style={styles.cardTitle}>{editingExerciseId ? "Edytuj ćwiczenie" : "Nowe ćwiczenie"}</Text>
                   
                   <TextInput style={styles.inputFull} placeholder="Nazwa (np. Przysiad)" placeholderTextColor={colors.textMuted} value={newName} onChangeText={setNewName} autoFocus={true} />
                   
                   <View style={styles.row}>
-                    <TextInput style={[styles.inputThird, { marginRight: 10 }]} placeholder="Cel (kg)" placeholderTextColor={colors.textMuted} keyboardType="numeric" value={newWeight} onChangeText={setNewWeight} />
-                    <TextInput style={[styles.inputThird, { marginRight: 10 }]} placeholder="Serie" placeholderTextColor={colors.textMuted} keyboardType="numeric" value={newSets} onChangeText={setNewSets} />
+                    <TextInput style={[styles.inputThird, { marginRight: 8 }]} placeholder="Cel (kg)" placeholderTextColor={colors.textMuted} keyboardType="numeric" value={newWeight} onChangeText={setNewWeight} />
+                    <TextInput style={[styles.inputThird, { marginRight: 8 }]} placeholder="Serie" placeholderTextColor={colors.textMuted} keyboardType="numeric" value={newSets} onChangeText={setNewSets} />
                     <TextInput style={styles.inputThird} placeholder="Powt." placeholderTextColor={colors.textMuted} keyboardType="numeric" value={newReps} onChangeText={setNewReps} />
                   </View>
 
-                  <TouchableOpacity style={styles.addButton} onPress={saveExercise}>
-                    <Text style={styles.addButtonText}>{editingExerciseId ? "Zapisz zmiany" : "Zapisz ćwiczenie"}</Text>
-                  </TouchableOpacity>
+                  <View style={styles.typeToggleRow}>
+                    <TouchableOpacity
+                      style={[styles.typeToggleBtn, newExerciseType === 'compound' && styles.typeToggleBtnActive]}
+                      onPress={() => setNewExerciseType('compound')}
+                    >
+                      <Text style={[styles.typeToggleText, newExerciseType === 'compound' && styles.typeToggleTextActive]}>Wielostawowe</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[styles.typeToggleBtn, newExerciseType === 'isolated' && styles.typeToggleBtnActive]}
+                      onPress={() => setNewExerciseType('isolated')}
+                    >
+                      <Text style={[styles.typeToggleText, newExerciseType === 'isolated' && styles.typeToggleTextActive]}>Izolowane</Text>
+                    </TouchableOpacity>
+                  </View>
+
+                  {availableEquipment.length > 0 && (
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 10 }}>
+                      <TouchableOpacity
+                        style={[styles.equipChip, !newEquipmentId && styles.equipChipActive]}
+                        onPress={() => setNewEquipmentId('')}
+                      >
+                        <Text style={[styles.equipChipText, !newEquipmentId && styles.equipChipTextActive]}>Sprzęt: Auto</Text>
+                      </TouchableOpacity>
+                      {availableEquipment.map(eq => (
+                        <TouchableOpacity
+                          key={eq.id}
+                          style={[styles.equipChip, newEquipmentId === eq.id && styles.equipChipActive]}
+                          onPress={() => setNewEquipmentId(eq.id)}
+                        >
+                          <Text style={[styles.equipChipText, newEquipmentId === eq.id && styles.equipChipTextActive]}>{eq.name}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
+                  )}
+
+                  <View style={styles.modalFooterRow}>
+                    <TouchableOpacity style={styles.modalCancelButton} onPress={cancelExerciseForm}>
+                      <Text style={styles.modalCancelButtonText}>Anuluj</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.modalSaveButton} onPress={saveExercise}>
+                      <Text style={styles.modalDoneButtonText}>{editingExerciseId ? "Zapisz zmiany" : "Dodaj"}</Text>
+                    </TouchableOpacity>
+                  </View>
                 </View>
-              ) : (
-                <TouchableOpacity style={[styles.showCreateBtn, { marginBottom: 30 }]} onPress={() => setIsCreatingExercise(true)}>
-                  <Text style={styles.showCreateBtnText}>+ Dodaj ćwiczenie</Text>
-                </TouchableOpacity>
               )}
 
               {activePlan.exercises.length > 0 && (
@@ -704,14 +828,44 @@ export default function HomeScreen() {
             onPress={() => setQuickEditExercise(null)}
           />
           <View style={styles.modalContent}>
-            {/* Nagłówek: nazwa i na żywo aktualizowane parametry */}
+            {/* Nagłówek: edytowalna nazwa i pola liczbowe */}
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle} numberOfLines={2}>
-                {quickEditExercise?.name}
-              </Text>
-              <Text style={styles.modalSubtitle}>
-                {quickEditExercise?.sets} serie · {quickEditExercise?.reps} powt. · {quickEditExercise?.targetWeight} kg
-              </Text>
+              <TextInput
+                style={styles.modalTitleInput}
+                value={qeName}
+                onChangeText={setQeName}
+                placeholder="Nazwa ćwiczenia"
+                placeholderTextColor={colors.textMuted}
+              />
+              <View style={styles.modalInlineInputs}>
+                <View style={styles.modalInlineField}>
+                  <Text style={styles.modalInlineLabel}>Serie</Text>
+                  <TextInput
+                    style={styles.modalInlineInput}
+                    keyboardType="numeric"
+                    value={qeSets}
+                    onChangeText={setQeSets}
+                  />
+                </View>
+                <View style={styles.modalInlineField}>
+                  <Text style={styles.modalInlineLabel}>Powt.</Text>
+                  <TextInput
+                    style={styles.modalInlineInput}
+                    keyboardType="numeric"
+                    value={qeReps}
+                    onChangeText={setQeReps}
+                  />
+                </View>
+                <View style={styles.modalInlineField}>
+                  <Text style={styles.modalInlineLabel}>kg</Text>
+                  <TextInput
+                    style={styles.modalInlineInput}
+                    keyboardType="numeric"
+                    value={qeWeight}
+                    onChangeText={setQeWeight}
+                  />
+                </View>
+              </View>
             </View>
 
             <View style={styles.modalSeparator} />
@@ -779,9 +933,45 @@ export default function HomeScreen() {
 
             <View style={styles.modalSeparator} />
 
-            {/* Opcje */}
+            {/* Typ ćwiczenia i domyślny sprzęt */}
+            <View style={styles.typeToggleRow}>
+              <TouchableOpacity
+                style={[styles.typeToggleBtn, qeType === 'compound' && styles.typeToggleBtnActive]}
+                onPress={() => setQeType('compound')}
+              >
+                <Text style={[styles.typeToggleText, qeType === 'compound' && styles.typeToggleTextActive]}>Wielostawowe</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.typeToggleBtn, qeType === 'isolated' && styles.typeToggleBtnActive]}
+                onPress={() => setQeType('isolated')}
+              >
+                <Text style={[styles.typeToggleText, qeType === 'isolated' && styles.typeToggleTextActive]}>Izolowane</Text>
+              </TouchableOpacity>
+            </View>
+
+            {availableEquipment.length > 0 && (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 8 }}>
+                <TouchableOpacity
+                  style={[styles.equipChip, !qeEquipmentId && styles.equipChipActive]}
+                  onPress={() => setQeEquipmentId('')}
+                >
+                  <Text style={[styles.equipChipText, !qeEquipmentId && styles.equipChipTextActive]}>Sprzęt: Auto</Text>
+                </TouchableOpacity>
+                {availableEquipment.map(eq => (
+                  <TouchableOpacity
+                    key={eq.id}
+                    style={[styles.equipChip, qeEquipmentId === eq.id && styles.equipChipActive]}
+                    onPress={() => setQeEquipmentId(eq.id)}
+                  >
+                    <Text style={[styles.equipChipText, qeEquipmentId === eq.id && styles.equipChipTextActive]}>{eq.name}</Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+            )}
+
+            {/* Opcje z obramówkami */}
             <TouchableOpacity
-              style={styles.modalActionRow}
+              style={styles.modalActionButton}
               onPress={() => {
                 const ex = quickEditExercise;
                 setQuickEditExercise(null);
@@ -798,19 +988,7 @@ export default function HomeScreen() {
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={styles.modalActionRow}
-              onPress={() => {
-                const ex = quickEditExercise;
-                setQuickEditExercise(null);
-                if (ex) editExercise(ex);
-              }}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.modalActionText}>Pełna edycja</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.modalActionRow}
+              style={[styles.modalActionButton, { borderColor: colors.danger }]}
               onPress={() => {
                 const ex = quickEditExercise;
                 setQuickEditExercise(null);
@@ -828,15 +1006,22 @@ export default function HomeScreen() {
               <Text style={[styles.modalActionText, { color: colors.danger }]}>Usuń ćwiczenie</Text>
             </TouchableOpacity>
 
-            <View style={styles.modalSeparator} />
-
-            <TouchableOpacity
-              style={styles.modalDoneButton}
-              onPress={() => setQuickEditExercise(null)}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.modalDoneButtonText}>Gotowe</Text>
-            </TouchableOpacity>
+            <View style={styles.modalFooterRow}>
+              <TouchableOpacity
+                style={styles.modalCancelButton}
+                onPress={() => setQuickEditExercise(null)}
+                activeOpacity={0.7}
+              >
+                <Text style={styles.modalCancelButtonText}>Anuluj</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.modalSaveButton}
+                onPress={saveQuickEdit}
+                activeOpacity={0.7}
+              >
+                <Text style={styles.modalDoneButtonText}>Zapisz</Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </KeyboardAvoidingView>
       </Modal>
@@ -845,22 +1030,55 @@ export default function HomeScreen() {
 }
 
 const getStyles = (colors: any) => StyleSheet.create({
-  container: { flex: 1, padding: 15, paddingTop: 55, backgroundColor: colors.background },
-  headerTitle: { fontSize: 26, fontWeight: 'bold', marginBottom: 15, color: colors.text },
-  planSelector: { marginBottom: 10 },
-  planTab: { backgroundColor: colors.cardSecondary, padding: 12, paddingHorizontal: 15, borderRadius: 20, marginRight: 8 },
+  container: { flex: 1, padding: 12, paddingTop: 50, backgroundColor: colors.background },
+  headerTitle: { fontSize: 22, fontWeight: 'bold', marginBottom: 8, color: colors.text },
+  planSelector: { marginBottom: 6 },
+  planTab: { backgroundColor: colors.cardSecondary, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 16, marginRight: 6 },
   planTabActive: { backgroundColor: colors.primary },
-  planTabText: { color: colors.text, fontWeight: 'bold', fontSize: 14 },
+  planTabText: { color: colors.text, fontWeight: 'bold', fontSize: 13 },
   planTabTextActive: { color: '#fff' },
-  showCreateBtn: { backgroundColor: colors.cardSecondary, padding: 10, borderRadius: 10, alignItems: 'center', borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed' },
-  showCreateBtnText: { color: colors.primary, fontWeight: 'bold', fontSize: 14 },
-  addPlanRow: { flexDirection: 'row', alignItems: 'center' },
-  planInput: { flex: 1, borderWidth: 1, borderColor: colors.border, borderRadius: 8, padding: 10, backgroundColor: colors.card, color: colors.text, marginRight: 10, fontSize: 14 },
+  showCreateBtn: { backgroundColor: colors.cardSecondary, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, alignItems: 'center', borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed', alignSelf: 'flex-start' },
+  showCreateBtnText: { color: colors.primary, fontWeight: 'bold', fontSize: 12 },
+  plusIconBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.cardSecondary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  plusIconBtnSmall: {
+    width: 30,
+    height: 30,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.cardSecondary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  plusIconText: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: colors.primary,
+    lineHeight: 20,
+  },
+  addPlanCard: {
+    backgroundColor: colors.card,
+    padding: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: 8,
+  },
+  planInput: { borderWidth: 1, borderColor: colors.border, borderRadius: 8, padding: 10, backgroundColor: colors.cardSecondary, color: colors.text, fontSize: 14, marginBottom: 10 },
   addPlanBtn: { backgroundColor: colors.success, padding: 10, borderRadius: 8, marginRight: 10 },
   addPlanBtnText: { color: '#fff', fontWeight: 'bold', fontSize: 14 },
   cancelPlanBtn: { backgroundColor: colors.danger, padding: 10, borderRadius: 8, width: 40, alignItems: 'center' },
   cancelPlanBtnText: { color: '#fff', fontWeight: 'bold', fontSize: 14 },
-  divider: { height: 1, backgroundColor: colors.border, marginVertical: 15 },
+  divider: { height: 1, backgroundColor: colors.border, marginVertical: 10 },
   card: { backgroundColor: colors.card, padding: 15, borderRadius: 12, marginBottom: 15, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 5, elevation: 2 },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
   cardTitle: { fontSize: 16, fontWeight: 'bold', color: colors.primary },
@@ -902,11 +1120,22 @@ const getStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.card,
-    padding: 14,
-    borderRadius: 10,
-    marginBottom: 8,
+    paddingVertical: 9,
+    paddingHorizontal: 12,
+    borderRadius: 9,
+    marginBottom: 5,
     borderWidth: 1,
     borderColor: 'transparent',
+  },
+  dragHandleBox: {
+    paddingLeft: 12,
+    paddingVertical: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  dragHandleIcon: {
+    fontSize: 18,
+    color: colors.textMuted,
   },
   exerciseRowReorder: {
     borderColor: colors.border,
@@ -926,8 +1155,8 @@ const getStyles = (colors: any) => StyleSheet.create({
     borderColor: colors.primary,
   },
   exerciseInfo: { flex: 1 },
-  exerciseName: { fontSize: 16, fontWeight: 'bold', color: colors.text, marginBottom: 2 },
-  exerciseDetails: { fontSize: 13, color: colors.textMuted },
+  exerciseName: { fontSize: 14.5, fontWeight: 'bold', color: colors.text, marginBottom: 1 },
+  exerciseDetails: { fontSize: 12, color: colors.textMuted },
 
   actionButtons: { flexDirection: 'row', alignItems: 'center' },
   editButton: { backgroundColor: colors.cardSecondary, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 8, marginLeft: 8, borderWidth: 1, borderColor: colors.border },
@@ -970,19 +1199,48 @@ const getStyles = (colors: any) => StyleSheet.create({
   },
   modalHeader: {
     alignItems: 'center',
-    paddingVertical: 4,
+    paddingVertical: 2,
   },
-  modalTitle: {
-    fontSize: 17,
+  modalTitleInput: {
+    fontSize: 16,
     fontWeight: '600',
     color: colors.text,
     textAlign: 'center',
-    marginBottom: 4,
+    width: '100%',
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 8,
+    backgroundColor: colors.cardSecondary,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: 8,
   },
-  modalSubtitle: {
-    fontSize: 13,
+  modalInlineInputs: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    gap: 8,
+  },
+  modalInlineField: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  modalInlineLabel: {
+    fontSize: 11,
     color: colors.textMuted,
+    marginBottom: 3,
+  },
+  modalInlineInput: {
+    width: '100%',
     textAlign: 'center',
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.text,
+    backgroundColor: colors.cardSecondary,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 8,
+    paddingVertical: 5,
   },
   modalSeparator: {
     height: StyleSheet.hairlineWidth,
@@ -1037,25 +1295,95 @@ const getStyles = (colors: any) => StyleSheet.create({
     color: colors.text,
     fontWeight: '600',
   },
-  modalActionRow: {
-    paddingVertical: 8,
+  modalActionButton: {
+    paddingVertical: 9,
+    borderRadius: 10,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: 6,
   },
   modalActionText: {
-    fontSize: 15,
+    fontSize: 14,
     color: colors.primary,
     fontWeight: '500',
   },
-  modalDoneButton: {
+  modalFooterRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 4,
+  },
+  modalCancelButton: {
+    flex: 1,
+    paddingVertical: 10,
+    borderRadius: 10,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.cardSecondary,
+  },
+  modalCancelButtonText: {
+    color: colors.text,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  modalSaveButton: {
+    flex: 1,
     backgroundColor: colors.primary,
     paddingVertical: 10,
     borderRadius: 10,
     alignItems: 'center',
-    marginTop: 2,
   },
   modalDoneButtonText: {
     color: '#fff',
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '600',
+  },
+  typeToggleRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 8,
+  },
+  typeToggleBtn: {
+    flex: 1,
+    paddingVertical: 7,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.cardSecondary,
+    alignItems: 'center',
+  },
+  typeToggleBtnActive: {
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
+  },
+  typeToggleText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.textMuted,
+  },
+  typeToggleTextActive: {
+    color: '#fff',
+  },
+  equipChip: {
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.cardSecondary,
+    marginRight: 6,
+  },
+  equipChipActive: {
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
+  },
+  equipChipText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: colors.textMuted,
+  },
+  equipChipTextActive: {
+    color: '#fff',
   },
 });
