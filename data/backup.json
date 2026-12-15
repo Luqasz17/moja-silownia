@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-12T14:46:38.139Z",
+  "exportedAt": "2026-12-15T16:02:24.135Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -126,7 +126,8 @@
             "name": "Wyciskanie sztangi płasko z pauzą RIR2",
             "targetWeight": 52,
             "sets": 3,
-            "reps": 9
+            "reps": 10,
+            "exerciseType": "compound"
           },
           {
             "id": "1794871218599",
@@ -166,9 +167,10 @@
           {
             "id": "1794871348469",
             "name": "Prostowanie ramion na wyciągu górnym RIR0",
-            "targetWeight": "20",
+            "targetWeight": 22,
             "sets": 3,
-            "reps": 14
+            "reps": 8,
+            "exerciseType": "compound"
           }
         ],
         "isHidden": false
@@ -236,51 +238,61 @@
           {
             "id": "1794871993658",
             "name": "Wyciskanie sztangi płasko z pauzą RIR2",
-            "targetWeight": "52",
+            "targetWeight": 52,
             "sets": 3,
-            "reps": 9
+            "reps": 10,
+            "exerciseType": "compound",
+            "equipmentId": "1792496681666"
           },
           {
             "id": "1794872071855",
             "name": "Ściąganie na górnym wąsko podchwytem RIR1",
             "targetWeight": 40,
             "sets": 3,
-            "reps": 10
+            "reps": 11,
+            "exerciseType": "compound",
+            "equipmentId": "machine_double"
           },
           {
             "id": "1794872161532",
             "name": "Wyprosty nóg na maszynie RIR0",
             "targetWeight": 30,
             "sets": 3,
-            "reps": 18
+            "reps": 19,
+            "exerciseType": "compound",
+            "equipmentId": "machine_single"
           },
           {
             "id": "1794872332216",
             "name": "Prostowanie ramion na wyciągu górnym RIR0",
-            "targetWeight": "20",
+            "targetWeight": 22,
             "sets": 3,
-            "reps": 12
+            "reps": 8,
+            "exerciseType": "compound"
           },
           {
             "id": "1794872384080",
             "name": "Allahy na wyciągu górnym RIR0",
-            "targetWeight": 35,
+            "targetWeight": 37,
             "sets": 3,
-            "reps": 12
+            "reps": 8,
+            "exerciseType": "compound"
           },
           {
             "id": "1794872282278",
             "name": "Uginanie ramion z drążkiem wyciągu RIR0",
-            "targetWeight": "20",
+            "targetWeight": 20,
             "sets": 3,
-            "reps": 10
+            "reps": 10,
+            "exerciseType": "compound"
           },
           {
             "id": "1794872207795",
             "name": "Wznosy bokiem z linką lub hantlem RIR0",
-            "targetWeight": 5,
+            "targetWeight": 6,
             "sets": 3,
-            "reps": 12
+            "reps": 8,
+            "exerciseType": "compound"
           }
         ],
         "isHidden": false
@@ -3506,6 +3518,14 @@
       }
     ],
     "measurements": [
+      {
+        "id": "1797262155161",
+        "date": "14.12.2026",
+        "weight": "83.2",
+        "waist": "94",
+        "chest": "112",
+        "biceps": "38"
+      },
       {
         "id": "1796079116272",
         "date": "30.11.2026",
