@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T18:22:07.132Z",
+  "exportedAt": "2026-12-15T18:22:20.862Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -133,16 +133,20 @@
           {
             "id": "1794871218599",
             "name": "Przysiady bułgarskie z hantlami RIR2",
-            "targetWeight": "20",
+            "targetWeight": 20,
             "sets": 4,
-            "reps": 9
+            "reps": 9,
+            "exerciseType": "compound",
+            "equipmentId": "1792496688936"
           },
           {
             "id": "1794871157347",
             "name": "Ściąganie na górnym szeroko RIR1",
             "targetWeight": 40,
             "sets": 3,
-            "reps": 9
+            "reps": 9,
+            "exerciseType": "compound",
+            "equipmentId": "machine_double"
           },
           {
             "id": "1794871044821",
