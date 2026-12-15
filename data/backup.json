@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T18:23:39.042Z",
+  "exportedAt": "2026-12-15T18:23:59.513Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -248,9 +248,11 @@
           {
             "id": "1794871763808",
             "name": "Uginanie młotkowe z hantlami stojąc RIR0",
-            "targetWeight": "14",
+            "targetWeight": 14,
             "sets": 3,
-            "reps": 10
+            "reps": 10,
+            "exerciseType": "isolated",
+            "equipmentId": "1792496688936"
           }
         ],
         "isHidden": false
