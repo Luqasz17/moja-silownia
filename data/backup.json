@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T16:09:03.361Z",
+  "exportedAt": "2026-12-15T16:09:42.791Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -3594,6 +3594,57 @@
           {
             "name": "izo",
             "notes": "",
+            "targetSets": 3,
+            "targetReps": 6,
+            "targetWeight": "22",
+            "sets": [
+              {
+                "reps": "6",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "6",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "6",
+                "weight": "22",
+                "isCompleted": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1797350978720",
+        "timestamp": 1797350978720,
+        "date": "15.12.2026",
+        "planName": "tezt",
+        "exercises": [
+          {
+            "name": "test",
+            "notes": "anandbbshd",
+            "targetSets": 2,
+            "targetReps": 5,
+            "targetWeight": "22",
+            "sets": [
+              {
+                "reps": "5",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "5",
+                "weight": "22",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "izo",
+            "notes": "jnsgsgsgs",
             "targetSets": 3,
             "targetReps": 6,
             "targetWeight": "22",
