@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T18:27:55.959Z",
+  "exportedAt": "2026-12-15T18:28:09.802Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -180,7 +180,7 @@
             "name": "Prostowanie ramion na wyciągu górnym RIR0",
             "targetWeight": 22,
             "sets": 3,
-            "reps": 8,
+            "reps": 10,
             "exerciseType": "isolated",
             "equipmentId": "machine_double"
           }
