@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActionSheetIOS, Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SyncStatusBadge } from '../../components/SyncStatusBadge';
 import { ThemeContext } from '../../context/ThemeContext';
 import { useAutoSync } from '../../hooks/useAutoSync';
@@ -21,6 +21,7 @@ export default function SettingsScreen() {
   const [plates, setPlates] = useState<{ id: string; weight: string; count: string }[]>([]);
   
   const [restSets, setRestSets] = useState('90');
+  const [restSetsIsolated, setRestSetsIsolated] = useState('60');
   const [restExercises, setRestExercises] = useState('120');
 
   const [isCreatingBarbell, setIsCreatingBarbell] = useState(false);
@@ -78,11 +79,13 @@ export default function SettingsScreen() {
       const b = await AsyncStorage.getItem('barbells');
       const p = await AsyncStorage.getItem('plates');
       const rs = await AsyncStorage.getItem('restSets');
+      const rsi = await AsyncStorage.getItem('restSetsIsolated');
       const re = await AsyncStorage.getItem('restExercises');
       
       if (b) setBarbells(JSON.parse(b));
       if (p) setPlates(JSON.parse(p));
       if (rs) setRestSets(rs);
+      if (rsi) setRestSetsIsolated(rsi);
       if (re) setRestExercises(re);
     } catch (error) {
       console.log("Błąd ładowania ustawień", error);
@@ -99,6 +102,7 @@ export default function SettingsScreen() {
 
   const handleSaveTimes = () => {
     saveSettings('restSets', restSets);
+    saveSettings('restSetsIsolated', restSetsIsolated);
     saveSettings('restExercises', restExercises);
     Alert.alert("Zapisano", "Czasy przerw zostały zaktualizowane!");
   };
@@ -175,6 +179,52 @@ export default function SettingsScreen() {
     setPlates(updatedPlates);
     saveSettings('plates', updatedPlates);
     cancelPlateForm();
+  };
+
+  const handleLongPressBarbell = (b: { id: string; name: string; weight: string }) => {
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions(
+        {
+          options: ['Anuluj', 'Edytuj', 'Usuń'],
+          cancelButtonIndex: 0,
+          destructiveButtonIndex: 2,
+          title: `${b.name} (${b.weight} kg)`,
+        },
+        (buttonIndex) => {
+          if (buttonIndex === 1) editBarbell(b);
+          else if (buttonIndex === 2) deleteBarbell(b.id);
+        }
+      );
+    } else {
+      Alert.alert(b.name, `${b.weight} kg`, [
+        { text: 'Anuluj', style: 'cancel' },
+        { text: 'Edytuj', onPress: () => editBarbell(b) },
+        { text: 'Usuń', style: 'destructive', onPress: () => deleteBarbell(b.id) },
+      ]);
+    }
+  };
+
+  const handleLongPressPlate = (p: { id: string; weight: string; count: string }) => {
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions(
+        {
+          options: ['Anuluj', 'Edytuj', 'Usuń'],
+          cancelButtonIndex: 0,
+          destructiveButtonIndex: 2,
+          title: `Talerze ${p.weight} kg (${p.count} szt.)`,
+        },
+        (buttonIndex) => {
+          if (buttonIndex === 1) editPlate(p);
+          else if (buttonIndex === 2) deletePlate(p.id);
+        }
+      );
+    } else {
+      Alert.alert(`Talerze ${p.weight} kg`, `${p.count} szt.`, [
+        { text: 'Anuluj', style: 'cancel' },
+        { text: 'Edytuj', onPress: () => editPlate(p) },
+        { text: 'Usuń', style: 'destructive', onPress: () => deletePlate(p.id) },
+      ]);
+    }
   };
 
   const editPlate = (p: { id: string; weight: string; count: string }) => {
@@ -274,7 +324,7 @@ export default function SettingsScreen() {
   const handleExportBackup = async () => {
     try {
       
-      const keys = ['workoutPlans', 'barbells', 'plates', 'restSets', 'restExercises', 'reminderNote', 'workoutHistory', 'measurements'];
+      const keys = ['workoutPlans', 'barbells', 'plates', 'restSets', 'restSetsIsolated', 'restExercises', 'reminderNote', 'workoutHistory', 'measurements'];
       const stores = await AsyncStorage.multiGet(keys);
       
       const backupData: Record<string, unknown> = {};
@@ -315,7 +365,7 @@ export default function SettingsScreen() {
         parsed.version === 2 && parsed.data ? parsed.data : parsed;
 
       // Tylko znane klucze aplikacji — ignorujemy metadane (version, exportedAt itp.)
-      const KNOWN_KEYS = ['workoutPlans', 'workoutHistory', 'measurements', 'barbells', 'plates', 'reminderNote', 'restSets', 'restExercises'];
+      const KNOWN_KEYS = ['workoutPlans', 'workoutHistory', 'measurements', 'barbells', 'plates', 'reminderNote', 'restSets', 'restSetsIsolated', 'restExercises'];
       const keysToSet: [string, string][] = [];
 
       for (const key of KNOWN_KEYS) {
@@ -370,17 +420,15 @@ export default function SettingsScreen() {
         <View style={styles.listSection}>
           <Text style={styles.sectionTitle}>Moje sztangi</Text>
           {barbells.map(b => (
-            <View key={b.id} style={styles.itemRow}>
+            <TouchableOpacity
+              key={b.id}
+              style={styles.itemRow}
+              activeOpacity={0.75}
+              onLongPress={() => handleLongPressBarbell(b)}
+              delayLongPress={300}
+            >
               <Text style={styles.itemText}>{b.name} ({b.weight} kg)</Text>
-              <View style={styles.actionButtonsContainer}>
-                <TouchableOpacity onPress={() => editBarbell(b)} style={styles.editBtnSmall}>
-                  <Text style={styles.editBtnSmallText}>Edytuj</Text>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => deleteBarbell(b.id)} style={styles.deleteBtn}>
-                  <Text style={styles.deleteBtnText}>Usuń</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
+            </TouchableOpacity>
           ))}
 
           {isCreatingBarbell ? (
@@ -407,17 +455,15 @@ export default function SettingsScreen() {
           <Text style={styles.helperText}>Wpisz łączną ilość sztuk danego ciężaru na siłowni.</Text>
 
           {plates.map(p => (
-            <View key={p.id} style={styles.itemRow}>
+            <TouchableOpacity
+              key={p.id}
+              style={styles.itemRow}
+              activeOpacity={0.75}
+              onLongPress={() => handleLongPressPlate(p)}
+              delayLongPress={300}
+            >
               <Text style={styles.itemText}>{p.weight} kg <Text style={styles.mutedText}>(x{p.count} szt.)</Text></Text>
-              <View style={styles.actionButtonsContainer}>
-                <TouchableOpacity onPress={() => editPlate(p)} style={styles.editBtnSmall}>
-                  <Text style={styles.editBtnSmallText}>Edytuj</Text>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => deletePlate(p.id)} style={styles.deleteBtn}>
-                  <Text style={styles.deleteBtnText}>Usuń</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
+            </TouchableOpacity>
           ))}
 
           {isCreatingPlate ? (
@@ -443,13 +489,17 @@ export default function SettingsScreen() {
           <Text style={styles.sectionTitle}>Czasy przerw (sekundy)</Text>
           <View style={styles.row}>
             <View style={styles.halfCol}>
-              <Text style={styles.label}>Między seriami:</Text>
+              <Text style={styles.label}>Serie (wielostaw.):</Text>
               <TextInput style={styles.inputFull} keyboardType="numeric" value={restSets} onChangeText={setRestSets} placeholderTextColor={colors.textMuted} />
             </View>
             <View style={styles.halfCol}>
-              <Text style={styles.label}>Między ćwiczeniami:</Text>
-              <TextInput style={styles.inputFull} keyboardType="numeric" value={restExercises} onChangeText={setRestExercises} placeholderTextColor={colors.textMuted} />
+              <Text style={styles.label}>Serie (izolowane):</Text>
+              <TextInput style={styles.inputFull} keyboardType="numeric" value={restSetsIsolated} onChangeText={setRestSetsIsolated} placeholderTextColor={colors.textMuted} />
             </View>
+          </View>
+          <View style={{ marginBottom: 10 }}>
+            <Text style={styles.label}>Między ćwiczeniami:</Text>
+            <TextInput style={styles.inputFull} keyboardType="numeric" value={restExercises} onChangeText={setRestExercises} placeholderTextColor={colors.textMuted} />
           </View>
           <TouchableOpacity style={styles.saveBtn} onPress={handleSaveTimes}>
             <Text style={styles.saveBtnText}>Zapisz czasy</Text>
@@ -555,22 +605,6 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.divider} />
-
-        {/* --- STARA KOPIA ZAPASOWA (fallback / eksport ręczny) --- */}
-        <View style={{ marginBottom: 30 }}>
-          <Text style={styles.sectionTitle}>📋 Ręczna kopia (JSON)</Text>
-          <Text style={styles.helperText}>Zapasowy eksport danych jako tekst — użyj jeśli nie masz GitHub.</Text>
-          
-          <View style={styles.row}>
-             <TouchableOpacity style={[styles.saveBtn, { flex: 1, marginRight: 5, backgroundColor: colors.primary }]} onPress={handleExportBackup}>
-               <Text style={styles.saveBtnText}>Eksportuj kod</Text>
-             </TouchableOpacity>
-             
-             <TouchableOpacity style={[styles.saveBtn, { flex: 1, marginLeft: 5, backgroundColor: colors.cardSecondary, borderWidth: 1, borderColor: colors.border }]} onPress={() => setIsImportModalVisible(true)}>
-               <Text style={[styles.saveBtnText, { color: colors.text }]}>Wczytaj kod</Text>
-             </TouchableOpacity>
-          </View>
-        </View>
 
         <View style={{height: 100}} />
       </ScrollView>
