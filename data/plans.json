@@ -297,20 +297,5 @@
       }
     ],
     "isHidden": false
-  },
-  {
-    "id": "1797357857275",
-    "name": "test",
-    "exercises": [
-      {
-        "id": "1797357866821",
-        "name": "test",
-        "targetWeight": "10",
-        "sets": 3,
-        "reps": 2,
-        "exerciseType": "isolated"
-      }
-    ],
-    "isHidden": false
   }
 ]
