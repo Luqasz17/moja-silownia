@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T16:08:23.616Z",
+  "exportedAt": "2026-12-15T16:08:47.355Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -308,6 +308,14 @@
             "sets": 2,
             "reps": 5,
             "exerciseType": "compound"
+          },
+          {
+            "id": "1797350923264",
+            "name": "izo",
+            "targetWeight": "22",
+            "sets": 3,
+            "reps": 6,
+            "exerciseType": "isolated"
           }
         ],
         "isHidden": false
