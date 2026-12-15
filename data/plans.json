@@ -129,7 +129,7 @@
         "name": "Przysiady bułgarskie z hantlami RIR2",
         "targetWeight": 20,
         "sets": 4,
-        "reps": 9,
+        "reps": 10,
         "exerciseType": "compound",
         "equipmentId": "1792496688936"
       },
@@ -145,9 +145,9 @@
       {
         "id": "1794871044821",
         "name": "Rozpiętki z hantlami płasko RIR0",
-        "targetWeight": 15,
+        "targetWeight": 14,
         "sets": 3,
-        "reps": 10,
+        "reps": 13,
         "exerciseType": "isolated",
         "equipmentId": "1792496688936"
       },
