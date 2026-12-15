@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T16:06:58.124Z",
+  "exportedAt": "2026-12-15T16:07:58.183Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -295,6 +295,12 @@
             "exerciseType": "compound"
           }
         ],
+        "isHidden": false
+      },
+      {
+        "id": "1797350874117",
+        "name": "tezt",
+        "exercises": [],
         "isHidden": false
       }
     ],
