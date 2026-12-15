@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T16:08:08.425Z",
+  "exportedAt": "2026-12-15T16:08:23.616Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -3525,6 +3525,33 @@
               {
                 "reps": "12",
                 "weight": "5",
+                "isCompleted": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1797350899529",
+        "timestamp": 1797350899529,
+        "date": "15.12.2026",
+        "planName": "tezt",
+        "exercises": [
+          {
+            "name": "test",
+            "notes": "",
+            "targetSets": 2,
+            "targetReps": 5,
+            "targetWeight": "22",
+            "sets": [
+              {
+                "reps": "5",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "5",
+                "weight": "22",
                 "isCompleted": true
               }
             ]
