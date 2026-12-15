@@ -15,6 +15,7 @@ const DATA_KEYS = [
   'plates',
   'reminderNote',
   'restSets',
+  'restSetsIsolated',
   'restExercises',
 ];
 
@@ -63,8 +64,8 @@ export async function collectAllData(): Promise<Record<string, unknown>> {
  * Pobiera aktualny SHA pliku backup.json z GitHub (potrzebne do aktualizacji).
  * Zwraca null jeśli plik nie istnieje.
  */
-async function getFileSha(token: string): Promise<string | null> {
-  const url = `${GITHUB_API_BASE}/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${BACKUP_FILE_PATH}`;
+async function getFileSha(token: string, filePath: string = BACKUP_FILE_PATH): Promise<string | null> {
+  const url = `${GITHUB_API_BASE}/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${filePath}`;
   const response = await fetch(url, {
     headers: {
       Authorization: `Bearer ${token}`,
@@ -75,6 +76,29 @@ async function getFileSha(token: string): Promise<string | null> {
   if (!response.ok) throw new Error(`GitHub API error: ${response.status}`);
   const json = await response.json();
   return json.sha as string;
+}
+
+async function pushSingleFile(token: string, filePath: string, payload: unknown, message: string): Promise<void> {
+  const content = encodeBase64UTF8(JSON.stringify(payload, null, 2));
+  const sha = await getFileSha(token, filePath);
+  const url = `${GITHUB_API_BASE}/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${filePath}`;
+  const body: Record<string, unknown> = { message, content };
+  if (sha) body.sha = sha;
+
+  const response = await fetch(url, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error(`GitHub push failed (${filePath}): ${response.status} - ${errText}`);
+  }
 }
 
 /**
@@ -104,6 +128,7 @@ export async function pushBackupToGitHub(): Promise<void> {
   if (!token) throw new Error('NO_TOKEN');
 
   const data = await collectAllData();
+  const timestamp = new Date().toLocaleString('pl-PL');
   const backupPayload = {
     version: 2,
     exportedAt: new Date().toISOString(),
@@ -112,30 +137,30 @@ export async function pushBackupToGitHub(): Promise<void> {
     data,
   };
 
-  const content = encodeBase64UTF8(JSON.stringify(backupPayload, null, 2));
-  const sha = await getFileSha(token);
+  // 1. Główny plik backupu (kompatybilność wsteczna z Przywracaniem)
+  await pushSingleFile(token, BACKUP_FILE_PATH, backupPayload, `🔄 Auto-backup ${timestamp}`);
 
-  const url = `${GITHUB_API_BASE}/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${BACKUP_FILE_PATH}`;
-  const body: Record<string, unknown> = {
-    message: `🔄 Auto-backup ${new Date().toLocaleString('pl-PL')}`,
-    content,
-  };
-  if (sha) body.sha = sha;
-
-  const response = await fetch(url, {
-    method: 'PUT',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'Content-Type': 'application/json',
+  // 2. Osobne pliki danych (np. do analizy historii treningów)
+  await pushSingleFile(token, 'data/plans.json', data.workoutPlans ?? [], `📋 Update plans.json (${timestamp})`);
+  await pushSingleFile(token, 'data/history.json', data.workoutHistory ?? [], `🏋️ Update history.json (${timestamp})`);
+  await pushSingleFile(token, 'data/measurements.json', data.measurements ?? [], `📏 Update measurements.json (${timestamp})`);
+  await pushSingleFile(
+    token,
+    'data/equipment.json',
+    { barbells: data.barbells ?? [], plates: data.plates ?? [] },
+    `🔩 Update equipment.json (${timestamp})`
+  );
+  await pushSingleFile(
+    token,
+    'data/settings.json',
+    {
+      restSets: data.restSets ?? '90',
+      restSetsIsolated: data.restSetsIsolated ?? '60',
+      restExercises: data.restExercises ?? '120',
+      reminderNote: data.reminderNote ?? '',
     },
-    body: JSON.stringify(body),
-  });
-
-  if (!response.ok) {
-    const errJson = await response.json().catch(() => ({}));
-    throw new Error(errJson.message || `GitHub API error: ${response.status}`);
-  }
+    `⚙️ Update settings.json (${timestamp})`
+  );
 }
 
 /**
