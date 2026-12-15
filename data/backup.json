@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T16:22:13.721Z",
+  "exportedAt": "2026-12-15T16:26:26.016Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -152,10 +152,11 @@
           },
           {
             "id": "1794871264463",
-            "name": "Wznosy hantli bokiem stojąc RIR0",
+            "name": "Wznosy bokiem z linką lub hantlem RIR0",
             "targetWeight": 5,
             "sets": 3,
-            "reps": 13
+            "reps": 13,
+            "exerciseType": "compound"
           },
           {
             "id": "1794871304156",
