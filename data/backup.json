@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T18:04:30.915Z",
+  "exportedAt": "2026-12-15T18:07:29.985Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -3713,6 +3713,38 @@
               {
                 "reps": "12",
                 "weight": "22",
+                "isCompleted": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1797357876387",
+        "timestamp": 1797357876387,
+        "date": "15.12.2026",
+        "planName": "test",
+        "exercises": [
+          {
+            "name": "test",
+            "notes": "hahahah",
+            "targetSets": 3,
+            "targetReps": 2,
+            "targetWeight": "10",
+            "sets": [
+              {
+                "reps": "2",
+                "weight": "10",
+                "isCompleted": true
+              },
+              {
+                "reps": "2",
+                "weight": "10",
+                "isCompleted": true
+              },
+              {
+                "reps": "2",
+                "weight": "10",
                 "isCompleted": true
               }
             ]
