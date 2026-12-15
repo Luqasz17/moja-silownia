@@ -102,15 +102,9 @@ async function pushFile(repoPath, content, sha) {
     try {
       process.stdout.write(`  → ${relPath} ... `);
       const remote = await getFileInfo(relPath);
-
-      if (remote && remote.content === localBase64) {
-        console.log(`⏸️  bez zmian`);
-        skipped++;
-      } else {
-        const result = await pushFile(relPath, content, remote ? remote.sha : null);
-        console.log(`✅  commit ${result.commit.sha.slice(0, 8)}`);
-        ok++;
-      }
+      const result = await pushFile(relPath, content, remote ? remote.sha : null);
+      console.log(`✅  commit ${result.commit.sha.slice(0, 8)}`);
+      ok++;
     } catch (err) {
       console.log(`❌  ${err.message}`);
       fail++;
