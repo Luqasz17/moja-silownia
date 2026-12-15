@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T18:23:19.675Z",
+  "exportedAt": "2026-12-15T18:23:39.042Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -232,14 +232,18 @@
             "name": "Allahy na wyciągu górnym RIR0",
             "targetWeight": 37,
             "sets": 3,
-            "reps": 8
+            "reps": 8,
+            "exerciseType": "isolated",
+            "equipmentId": "machine_double"
           },
           {
             "id": "1794871710311",
             "name": "Przyciąganie drążka wyciągu dolnego RIR 1",
             "targetWeight": 37,
             "sets": 3,
-            "reps": 8
+            "reps": 8,
+            "exerciseType": "compound",
+            "equipmentId": "machine_double"
           },
           {
             "id": "1794871763808",
