@@ -4,7 +4,7 @@ import * as Notifications from 'expo-notifications';
 import { useFocusEffect, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Alert, AppState, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, AppState, KeyboardAvoidingView, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { ThemeContext } from '../../context/ThemeContext';
 import { SyncEvents } from '../../hooks/SyncEvents';
@@ -41,6 +41,8 @@ interface WorkoutExercise {
   sets: number;
   reps: string;
   targetWeight: string | number;
+  exerciseType?: 'compound' | 'isolated';
+  equipmentId?: string;
 }
 
 Notifications.setNotificationHandler({
@@ -65,6 +67,7 @@ export default function WorkoutScreen() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   const [restTime, setRestTime] = useState(90);
+  const [restIsolatedTime, setRestIsolatedTime] = useState(60);
   const [restExercisesTime, setRestExercisesTime] = useState(120);
   
   const [workoutPlan, setWorkoutPlan] = useState<WorkoutExercise[]>([]);
@@ -84,6 +87,7 @@ export default function WorkoutScreen() {
 
 
   const [isWorkoutFinished, setIsWorkoutFinished] = useState(false);
+  const [isEditingSummary, setIsEditingSummary] = useState(false);
   const [workoutResults, setWorkoutResults] = useState<WorkoutResult[]>([]);
 
   const [altComboIndex, setAltComboIndex] = useState(0);
@@ -122,6 +126,7 @@ export default function WorkoutScreen() {
           const savedBarbells = await AsyncStorage.getItem('barbells');
           const savedPlates = await AsyncStorage.getItem('plates');
           const savedRestSets = await AsyncStorage.getItem('restSets');
+          const savedRestIsolated = await AsyncStorage.getItem('restSetsIsolated');
           const savedRestExercises = await AsyncStorage.getItem('restExercises');
           
           const savedPlans = await AsyncStorage.getItem('workoutPlans');
@@ -146,6 +151,7 @@ export default function WorkoutScreen() {
           
           if (savedPlates) setPlates(JSON.parse(savedPlates));
           if (savedRestSets) setRestTime(parseInt(savedRestSets, 10));
+          if (savedRestIsolated) setRestIsolatedTime(parseInt(savedRestIsolated, 10));
           if (savedRestExercises) setRestExercisesTime(parseInt(savedRestExercises, 10));
 
           if (savedPlans && activePlanId) {
@@ -338,6 +344,15 @@ useEffect(() => {
   const currentExercise = workoutPlan[viewIndex];
   const currentResult = workoutResults[viewIndex];
 
+  useEffect(() => {
+    if (currentExercise?.equipmentId && barbells.length > 0) {
+      const matched = barbells.find(b => b.id === currentExercise.equipmentId);
+      if (matched) {
+        setSelectedBarbell(matched);
+      }
+    }
+  }, [viewIndex, currentExercise?.equipmentId, barbells]);
+
   const getActiveSetWeight = () => {
     if (!currentResult) return currentExercise?.targetWeight || 0;
     const firstUncompletedIndex = currentResult.sets.findIndex(set => set.isCompleted === false);
@@ -353,7 +368,8 @@ useEffect(() => {
     if (viewIndex === activeExerciseIndex) {
       const allDone = updatedResults[viewIndex].sets.every(s => s.isCompleted);
       if (!allDone) {
-        startBackgroundTimer(restTime, 'set', index, viewIndex);
+        const activeRest = currentExercise?.exerciseType === 'isolated' ? restIsolatedTime : restTime;
+        startBackgroundTimer(activeRest, 'set', index, viewIndex);
       }
     }
   };
@@ -496,6 +512,7 @@ useEffect(() => {
     }
     
     const isSingleSided = selectedBarbell.id === 'machine_single';
+    const isDumbbell = /hantl|hantel/i.test(selectedBarbell.name);
     const barbellWeight = parseFloat(String(selectedBarbell.weight).replace(',', '.')) || 0;
     const target = parseFloat(String(getActiveSetWeight()).replace(',', '.')) || 0;
     let remainingWeight = target - barbellWeight;
@@ -509,7 +526,10 @@ useEffect(() => {
     const usablePlates = plates
       .map(p => ({ weight: parseFloat(String(p.weight).replace(',', '.')), count: parseInt(p.count) }))
       .filter(p => !isNaN(p.weight) && !isNaN(p.count) && p.count > 0)
-      .map(p => ({ weight: p.weight, count: isSingleSided ? p.count : Math.floor(p.count / 2) }))
+      .map(p => ({
+        weight: p.weight,
+        count: isSingleSided ? p.count : isDumbbell ? Math.floor(p.count / 4) : Math.floor(p.count / 2),
+      }))
       .filter(p => p.count > 0)
       .sort((a, b) => b.weight - a.weight);
 
@@ -584,6 +604,35 @@ useEffect(() => {
     </View>
   );
 
+  const formatSummarySets = (sets: SetResult[]) => {
+    if (!sets || sets.length === 0) return 'Brak danych';
+    return sets.map(s => `${s.reps}x${s.weight}kg`).join(' | ');
+  };
+
+  const handleCopySummary = async () => {
+    const now = new Date();
+    const dateString = `${now.getDate().toString().padStart(2, '0')}.${(now.getMonth() + 1).toString().padStart(2, '0')}.${now.getFullYear()}`;
+    let row1 = `${dateString}\t`;
+    let row2 = `Powtórzeń\t`;
+    let row3 = `Notatki\t`;
+    let hasAnyNote = false;
+
+    workoutResults.forEach(ex => {
+      row1 += `${ex.name}\t`;
+      row2 += `${formatSummarySets(ex.sets)}\t`;
+      const cleanNote = (ex.notes || '').replace(/\r?\n/g, ' ').trim();
+      if (cleanNote) hasAnyNote = true;
+      row3 += `${cleanNote}\t`;
+    });
+
+    const exportString = row1 + '\n' + row2 + (hasAnyNote ? '\n' + row3 : '');
+    try {
+      await Share.share({ message: exportString, title: `Trening ${activePlanName}` });
+    } catch (e) {
+      console.log('Błąd udostępniania', e);
+    }
+  };
+
   if (isWorkoutFinished) {
     return (
       <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -591,41 +640,76 @@ useEffect(() => {
           <View style={styles.summaryHeaderBox}>
             <Text style={styles.summaryEmoji}>🏆</Text>
             <Text style={styles.summaryTitle}>Trening Zakończony!</Text>
-            <Text style={styles.summarySubtitle}>Sprawdź wyniki i zapisz do historii.</Text>
+            <Text style={styles.summarySubtitle}>
+              {isEditingSummary ? 'Edytuj wyniki i zatwierdź.' : 'Podsumowanie treningu. Przytrzymaj lub kliknij Edytuj, aby poprawić.'}
+            </Text>
           </View>
-          {workoutResults.map((exResult, exIndex) => (
-            <View key={exIndex} style={styles.summaryCard}>
-              <Text style={styles.summaryExerciseName}>{exIndex + 1}. {exResult.name}</Text>
-              <View style={styles.summarySetHeader}>
-                <Text style={[styles.summaryLabel, { width: 40 }]}></Text>
-                <Text style={[styles.summaryLabel, { flex: 1, textAlign: 'center' }]}>Powtórzenia</Text>
-                <Text style={[styles.summaryLabel, { flex: 1, textAlign: 'center' }]}>Ciężar (kg)</Text>
+
+          <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginBottom: 10 }}>
+            <TouchableOpacity
+              style={styles.summaryEditToggleBtn}
+              onPress={() => setIsEditingSummary(prev => !prev)}
+            >
+              <Text style={styles.summaryEditToggleText}>{isEditingSummary ? 'Gotowe' : 'Edytuj wyniki'}</Text>
+            </TouchableOpacity>
+          </View>
+
+          {isEditingSummary ? (
+            workoutResults.map((exResult, exIndex) => (
+              <View key={exIndex} style={styles.summaryCard}>
+                <Text style={styles.summaryExerciseName}>{exIndex + 1}. {exResult.name}</Text>
+                <View style={styles.summarySetHeader}>
+                  <Text style={[styles.summaryLabel, { width: 40 }]}></Text>
+                  <Text style={[styles.summaryLabel, { flex: 1, textAlign: 'center' }]}>Powtórzenia</Text>
+                  <Text style={[styles.summaryLabel, { flex: 1, textAlign: 'center' }]}>Ciężar (kg)</Text>
+                </View>
+                {exResult.sets.map((setObj, setIndex) => (
+                  <View key={setIndex} style={styles.summarySetRow}>
+                    <View style={styles.summarySetNumberBadge}><Text style={styles.summarySetNumberText}>{setIndex + 1}</Text></View>
+                    <View style={{ flex: 1, paddingHorizontal: 5 }}>
+                      <TextInput style={styles.summaryInput} keyboardType="numeric" value={setObj.reps} onChangeText={(val) => updateSetResult(exIndex, setIndex, 'reps', val)} />
+                    </View>
+                    <View style={{ flex: 1, paddingHorizontal: 5 }}>
+                      <TextInput style={styles.summaryInput} keyboardType="numeric" value={setObj.weight} onChangeText={(val) => updateSetResult(exIndex, setIndex, 'weight', val)} />
+                    </View>
+                  </View>
+                ))}
+                <TextInput
+                  style={styles.summaryNoteInput}
+                  placeholder="Notatka..."
+                  placeholderTextColor={colors.textMuted}
+                  value={exResult.notes}
+                  onChangeText={(val) => updateNote(exIndex, val)}
+                  multiline={true}
+                  scrollEnabled={false}
+                />
               </View>
-              {exResult.sets.map((setObj, setIndex) => (
-                <View key={setIndex} style={styles.summarySetRow}>
-                  <View style={styles.summarySetNumberBadge}><Text style={styles.summarySetNumberText}>{setIndex + 1}</Text></View>
-                  <View style={{ flex: 1, paddingHorizontal: 5 }}>
-                    <TextInput style={styles.summaryInput} keyboardType="numeric" value={setObj.reps} onChangeText={(val) => updateSetResult(exIndex, setIndex, 'reps', val)} />
-                  </View>
-                  <View style={{ flex: 1, paddingHorizontal: 5 }}>
-                    <TextInput style={styles.summaryInput} keyboardType="numeric" value={setObj.weight} onChangeText={(val) => updateSetResult(exIndex, setIndex, 'weight', val)} />
-                  </View>
+            ))
+          ) : (
+            <TouchableOpacity
+              style={styles.summaryCard}
+              activeOpacity={0.9}
+              onLongPress={() => setIsEditingSummary(true)}
+              delayLongPress={300}
+            >
+              {workoutResults.map((exResult, exIndex) => (
+                <View key={exIndex} style={[styles.summaryReadRow, exIndex === workoutResults.length - 1 && { borderBottomWidth: 0, marginBottom: 0, paddingBottom: 0 }]}>
+                  <Text style={styles.summaryReadTitle}>{exIndex + 1}. {exResult.name}</Text>
+                  <Text style={styles.summaryReadDetails}>{formatSummarySets(exResult.sets)}</Text>
+                  {exResult.notes ? <Text style={styles.summaryReadNotes}>Notatka: {exResult.notes}</Text> : null}
                 </View>
               ))}
-              <TextInput
-                style={styles.summaryNoteInput}
-                placeholder="Notatka..."
-                placeholderTextColor={colors.textMuted}
-                value={exResult.notes}
-                onChangeText={(val) => updateNote(exIndex, val)}
-                multiline={true}
-                scrollEnabled={false}
-              />
-            </View>
-          ))}
-          <TouchableOpacity style={styles.saveHistoryBtn} onPress={saveToHistory}>
-            <Text style={styles.saveHistoryBtnText}>Zapisz do historii </Text>
-          </TouchableOpacity>
+            </TouchableOpacity>
+          )}
+
+          <View style={styles.summaryActionsRow}>
+            <TouchableOpacity style={styles.copySummaryBtn} onPress={handleCopySummary}>
+              <Text style={styles.copySummaryBtnText}>Kopiuj</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.saveHistoryBtn, { flex: 1.4, marginTop: 0 }]} onPress={saveToHistory}>
+              <Text style={styles.saveHistoryBtnText}>Zapisz do historii</Text>
+            </TouchableOpacity>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     );
@@ -920,8 +1004,17 @@ const getStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   summarySetNumberText: { color: colors.text, fontWeight: 'bold', fontSize: 12 },
   summaryInput: { backgroundColor: colors.cardSecondary, color: colors.text, paddingVertical: 8, borderRadius: 8, borderWidth: 1, borderColor: colors.border, textAlign: 'center', fontWeight: 'bold', fontSize: 16 },
   summaryNoteInput: { backgroundColor: colors.cardSecondary, color: colors.text, padding: 10, borderRadius: 8, borderWidth: 1, borderColor: colors.border, fontSize: 14, marginTop: 5, minHeight: 40, textAlignVertical: 'top' },
-  saveHistoryBtn: { backgroundColor: colors.success, padding: 18, borderRadius: 12, alignItems: 'center', marginTop: 10, shadowColor: colors.success, shadowOpacity: 0.3, shadowRadius: 5, elevation: 4 },
-  saveHistoryBtnText: { color: '#fff', fontWeight: '900', fontSize: 18 },
+  summaryEditToggleBtn: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.cardSecondary },
+  summaryEditToggleText: { color: colors.primary, fontSize: 13, fontWeight: '600' },
+  summaryReadRow: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border, paddingBottom: 8, marginBottom: 8 },
+  summaryReadTitle: { fontSize: 14.5, fontWeight: 'bold', color: colors.text, marginBottom: 2 },
+  summaryReadDetails: { fontSize: 13, color: colors.primary, fontWeight: '600' },
+  summaryReadNotes: { fontSize: 12, color: colors.textMuted, fontStyle: 'italic', marginTop: 2 },
+  summaryActionsRow: { flexDirection: 'row', gap: 10, marginTop: 10 },
+  copySummaryBtn: { flex: 1, backgroundColor: colors.cardSecondary, padding: 16, borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border },
+  copySummaryBtnText: { color: colors.text, fontWeight: 'bold', fontSize: 16 },
+  saveHistoryBtn: { backgroundColor: colors.success, padding: 16, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginTop: 10, shadowColor: colors.success, shadowOpacity: 0.3, shadowRadius: 5, elevation: 4 },
+  saveHistoryBtnText: { color: '#fff', fontWeight: '900', fontSize: 16 },
   cancelHistoryBtn: { marginTop: 20, alignItems: 'center', padding: 10 },
   cancelHistoryBtnText: { color: colors.textMuted, fontSize: 14, fontWeight: 'bold' },
   noWorkoutEmoji: { fontSize: 60, marginBottom: 15 },
