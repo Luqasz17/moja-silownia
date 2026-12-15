@@ -315,7 +315,8 @@
         "targetWeight": 6,
         "sets": 3,
         "reps": 8,
-        "exerciseType": "compound"
+        "exerciseType": "isolated",
+        "equipmentId": "machine_double"
       }
     ],
     "isHidden": false
