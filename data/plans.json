@@ -121,7 +121,8 @@
         "targetWeight": 52,
         "sets": 3,
         "reps": 10,
-        "exerciseType": "compound"
+        "exerciseType": "compound",
+        "equipmentId": "1792496681666"
       },
       {
         "id": "1794871218599",
