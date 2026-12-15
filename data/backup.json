@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T18:23:02.794Z",
+  "exportedAt": "2026-12-15T18:23:19.675Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -212,16 +212,20 @@
           {
             "id": "1794871625976",
             "name": "Wyciskanie francuskie hantlami na ławce płaskiej RIR1",
-            "targetWeight": "14",
+            "targetWeight": 14,
             "sets": 3,
-            "reps": 11
+            "reps": 11,
+            "exerciseType": "isolated",
+            "equipmentId": "1792496688936"
           },
           {
             "id": "1794871544412",
             "name": "Face Pull na wyciągu górnym RIR0",
-            "targetWeight": "15",
+            "targetWeight": 15,
             "sets": 3,
-            "reps": 12
+            "reps": 12,
+            "exerciseType": "isolated",
+            "equipmentId": "machine_double"
           },
           {
             "id": "1794871833987",
