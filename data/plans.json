@@ -279,7 +279,7 @@
         "targetWeight": 30,
         "sets": 3,
         "reps": 19,
-        "exerciseType": "compound",
+        "exerciseType": "isolated",
         "equipmentId": "machine_single"
       },
       {
@@ -288,7 +288,8 @@
         "targetWeight": 22,
         "sets": 3,
         "reps": 8,
-        "exerciseType": "compound"
+        "exerciseType": "isolated",
+        "equipmentId": "machine_double"
       },
       {
         "id": "1794872384080",
