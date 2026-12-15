@@ -3428,5 +3428,37 @@
         ]
       }
     ]
+  },
+  {
+    "id": "1797358084010",
+    "timestamp": 1797358084010,
+    "date": "15.12.2026",
+    "planName": "test",
+    "exercises": [
+      {
+        "name": "test",
+        "notes": "tatatatat",
+        "targetSets": 3,
+        "targetReps": 2,
+        "targetWeight": "10",
+        "sets": [
+          {
+            "reps": "2",
+            "weight": "10",
+            "isCompleted": true
+          },
+          {
+            "reps": "2",
+            "weight": "10",
+            "isCompleted": true
+          },
+          {
+            "reps": "2",
+            "weight": "10",
+            "isCompleted": true
+          }
+        ]
+      }
+    ]
   }
 ]
