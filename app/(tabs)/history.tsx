@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useContext, useMemo, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActionSheetIOS, Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { ThemeContext } from '../../context/ThemeContext';
 import { SyncEvents } from '../../hooks/SyncEvents';
@@ -117,12 +117,17 @@ export default function HistoryScreen() {
          const cleanDate = w.date.split(',')[0];
          let row1 = `${cleanDate}\t`;
          let row2 = `Powtórzeń\t`;
+         let row3 = `Notatki\t`;
+         let hasAnyNote = false;
 
          w.exercises.forEach(ex => {
             row1 += `${ex.name}\t`;
             row2 += `${formatExerciseDetails(ex.sets)}\t`;
+            const cleanNote = (ex.notes || '').replace(/\r?\n/g, ' ').trim();
+            if (cleanNote) hasAnyNote = true;
+            row3 += `${cleanNote}\t`;
          });
-         exportString += row1 + "\n" + row2 + "\n\n";
+         exportString += row1 + "\n" + row2 + (hasAnyNote ? "\n" + row3 : "") + "\n\n";
       });
     }
 
@@ -329,6 +334,52 @@ export default function HistoryScreen() {
     );
   };
 
+  const handleLongPressWorkout = (workout: any) => {
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions(
+        {
+          options: ['Anuluj', 'Edytuj trening', 'Usuń trening'],
+          cancelButtonIndex: 0,
+          destructiveButtonIndex: 2,
+          title: `${workout.planName} (${workout.date})`,
+        },
+        (buttonIndex) => {
+          if (buttonIndex === 1) startEditingWorkout(workout);
+          else if (buttonIndex === 2) deleteHistoryEntry(workout.id);
+        }
+      );
+    } else {
+      Alert.alert(`${workout.planName}`, workout.date, [
+        { text: 'Anuluj', style: 'cancel' },
+        { text: 'Edytuj', onPress: () => startEditingWorkout(workout) },
+        { text: 'Usuń', style: 'destructive', onPress: () => deleteHistoryEntry(workout.id) },
+      ]);
+    }
+  };
+
+  const handleLongPressMeasurement = (m: any) => {
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions(
+        {
+          options: ['Anuluj', 'Edytuj pomiar', 'Usuń pomiar'],
+          cancelButtonIndex: 0,
+          destructiveButtonIndex: 2,
+          title: `Pomiar z ${m.date}`,
+        },
+        (buttonIndex) => {
+          if (buttonIndex === 1) editMeasurement(m);
+          else if (buttonIndex === 2) deleteMeasurement(m.id);
+        }
+      );
+    } else {
+      Alert.alert(`Pomiar z ${m.date}`, undefined, [
+        { text: 'Anuluj', style: 'cancel' },
+        { text: 'Edytuj', onPress: () => editMeasurement(m) },
+        { text: 'Usuń', style: 'destructive', onPress: () => deleteMeasurement(m.id) },
+      ]);
+    }
+  };
+
   const canExport = activeTab === 'workouts' ? history.length > 0 : measurements.length > 0;
 
   return (
@@ -432,23 +483,18 @@ export default function HistoryScreen() {
                   const isEditing = editingWorkoutId === workout.id;
 
                   return (
-                    <View key={workout.id} style={styles.historyCard}>
+                    <TouchableOpacity
+                      key={workout.id}
+                      style={styles.historyCard}
+                      activeOpacity={isEditing ? 1 : 0.8}
+                      onLongPress={() => { if (!isEditing) handleLongPressWorkout(workout); }}
+                      delayLongPress={300}
+                    >
                       <View style={styles.cardHeader}>
                         <View>
                           <Text style={styles.dateText}>{workout.date}</Text>
                           <Text style={styles.planNameText}>Plan: {workout.planName}</Text>
                         </View>
-                        
-                        {!isEditing && (
-                          <View style={styles.actionButtonsContainer}>
-                             <TouchableOpacity onPress={() => startEditingWorkout(workout)} style={styles.editBtnSmall}>
-                               <Text style={styles.editBtnSmallText}>Edytuj</Text>
-                             </TouchableOpacity>
-                             <TouchableOpacity onPress={() => deleteHistoryEntry(workout.id)} style={styles.deleteBtn}>
-                               <Text style={styles.deleteBtnText}>Usuń</Text>
-                             </TouchableOpacity>
-                          </View>
-                        )}
                       </View>
                       <View style={styles.divider} />
                       
@@ -508,7 +554,7 @@ export default function HistoryScreen() {
                           ))}
                         </View>
                       )}
-                    </View>
+                    </TouchableOpacity>
                   );
                 })
               )}
@@ -549,15 +595,17 @@ export default function HistoryScreen() {
                 </View>
               ) : (
                 !isCreatingMeasurement && measurements.map(m => (
-                  <View key={m.id} style={styles.historyCard}>
+                  <TouchableOpacity
+                    key={m.id}
+                    style={styles.historyCard}
+                    activeOpacity={0.8}
+                    onLongPress={() => handleLongPressMeasurement(m)}
+                    delayLongPress={300}
+                  >
                     <View style={styles.cardHeader}>
                       <View>
                         <Text style={styles.dateText}>{m.date}</Text>
                         <Text style={styles.planNameText}>Pomiary ciała</Text>
-                      </View>
-                      <View style={styles.actionButtonsContainer}>
-                         <TouchableOpacity onPress={() => editMeasurement(m)} style={styles.editBtnSmall}><Text style={styles.editBtnSmallText}>Edytuj</Text></TouchableOpacity>
-                         <TouchableOpacity onPress={() => deleteMeasurement(m.id)} style={styles.deleteBtn}><Text style={styles.deleteBtnText}>Usuń</Text></TouchableOpacity>
                       </View>
                     </View>
                     <View style={styles.divider} />
@@ -567,7 +615,7 @@ export default function HistoryScreen() {
                        {renderMeasurementRow("Obwód klatki piersiowej", m.chest, "cm")}
                        {renderMeasurementRow("Obwód napiętego bicepsa", m.biceps, "cm")}
                     </View>
-                  </View>
+                  </TouchableOpacity>
                 ))
               )}
             </>
