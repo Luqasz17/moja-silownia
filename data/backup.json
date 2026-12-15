@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T18:18:43.116Z",
+  "exportedAt": "2026-12-15T18:19:49.292Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -303,24 +303,190 @@
           }
         ],
         "isHidden": false
-      },
-      {
-        "id": "1797357857275",
-        "name": "test",
-        "exercises": [
-          {
-            "id": "1797357866821",
-            "name": "test",
-            "targetWeight": "10",
-            "sets": 3,
-            "reps": 2,
-            "exerciseType": "isolated"
-          }
-        ],
-        "isHidden": false
       }
     ],
     "workoutHistory": [
+      {
+        "id": "1797356706758",
+        "timestamp": 1797356706758,
+        "date": "15.12.2026",
+        "planName": "FBW A",
+        "exercises": [
+          {
+            "name": "Wyciskanie sztangi płasko z pauzą RIR2",
+            "notes": "udalo sie wiecej",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": 52,
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "52",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "52",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "52",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Przysiady bułgarskie z hantlami RIR2",
+            "notes": "lewa git prawa slabiej ale na 10 powtorzen dołożyć trzeba",
+            "targetSets": 4,
+            "targetReps": 9,
+            "targetWeight": "20",
+            "sets": [
+              {
+                "reps": "9",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "20",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Ściąganie na górnym szeroko RIR1",
+            "notes": "nie dalem rady więcej zrobić do klatki wiec bez zapasu",
+            "targetSets": 3,
+            "targetReps": 9,
+            "targetWeight": 40,
+            "sets": [
+              {
+                "reps": "9",
+                "weight": "40",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "40",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "40",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Rozpiętki z hantlami płasko RIR0",
+            "notes": "15 kg wykrecilo mi reke w druga strone, szybko zdjalem na 12kg i tak robilem zeby nie tracic czasu",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": 15,
+            "sets": [
+              {
+                "reps": "12",
+                "weight": "12",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "12",
+                "isCompleted": true
+              },
+              {
+                "reps": "14",
+                "weight": "12",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Wznosy bokiem z linką lub hantlem RIR0",
+            "notes": "mocno przepalilem ale nie wszystkie poprawne wiec mozna dolozyc powtórzen ale chyba nie az tyle",
+            "targetSets": 3,
+            "targetReps": 8,
+            "targetWeight": 6,
+            "sets": [
+              {
+                "reps": "12",
+                "weight": "6",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "6",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "6",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Uginanie przedramion hantlami stojąc RIR0",
+            "notes": "Przetestowalem na siedząco zeby nie bujac tlowiem. Efekty jak widac. nie to ze mi sie nie chcialo tylko nie dalo sie wiecej",
+            "targetSets": 3,
+            "targetReps": 12,
+            "targetWeight": 12,
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "12",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "12",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "12",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Prostowanie ramion na wyciągu górnym RIR0",
+            "notes": "trzeba bedzie dolozyc powtórzen",
+            "targetSets": 3,
+            "targetReps": 8,
+            "targetWeight": 22,
+            "sets": [
+              {
+                "reps": "8",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "22",
+                "isCompleted": true
+              }
+            ]
+          }
+        ]
+      },
       {
         "id": "1797086420788",
         "timestamp": 1797086420788,
@@ -3532,251 +3698,6 @@
               {
                 "reps": "20",
                 "weight": "20",
-                "isCompleted": true
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "1797356706758",
-        "timestamp": 1797356706758,
-        "date": "15.12.2026",
-        "planName": "FBW A",
-        "exercises": [
-          {
-            "name": "Wyciskanie sztangi płasko z pauzą RIR2",
-            "notes": "udalo sie wiecej",
-            "targetSets": 3,
-            "targetReps": 10,
-            "targetWeight": 52,
-            "sets": [
-              {
-                "reps": "10",
-                "weight": "52",
-                "isCompleted": true
-              },
-              {
-                "reps": "10",
-                "weight": "52",
-                "isCompleted": true
-              },
-              {
-                "reps": "12",
-                "weight": "52",
-                "isCompleted": true
-              }
-            ]
-          },
-          {
-            "name": "Przysiady bułgarskie z hantlami RIR2",
-            "notes": "lewa git prawa slabiej ale na 10 powtorzen dołożyć trzeba",
-            "targetSets": 4,
-            "targetReps": 9,
-            "targetWeight": "20",
-            "sets": [
-              {
-                "reps": "9",
-                "weight": "20",
-                "isCompleted": true
-              },
-              {
-                "reps": "9",
-                "weight": "20",
-                "isCompleted": true
-              },
-              {
-                "reps": "9",
-                "weight": "20",
-                "isCompleted": true
-              },
-              {
-                "reps": "9",
-                "weight": "20",
-                "isCompleted": true
-              }
-            ]
-          },
-          {
-            "name": "Ściąganie na górnym szeroko RIR1",
-            "notes": "nie dalem rady więcej zrobić do klatki wiec bez zapasu",
-            "targetSets": 3,
-            "targetReps": 9,
-            "targetWeight": 40,
-            "sets": [
-              {
-                "reps": "9",
-                "weight": "40",
-                "isCompleted": true
-              },
-              {
-                "reps": "9",
-                "weight": "40",
-                "isCompleted": true
-              },
-              {
-                "reps": "9",
-                "weight": "40",
-                "isCompleted": true
-              }
-            ]
-          },
-          {
-            "name": "Rozpiętki z hantlami płasko RIR0",
-            "notes": "15 kg wykrecilo mi reke w druga strone, szybko zdjalem na 12kg i tak robilem zeby nie tracic czasu",
-            "targetSets": 3,
-            "targetReps": 10,
-            "targetWeight": 15,
-            "sets": [
-              {
-                "reps": "12",
-                "weight": "12",
-                "isCompleted": true
-              },
-              {
-                "reps": "12",
-                "weight": "12",
-                "isCompleted": true
-              },
-              {
-                "reps": "14",
-                "weight": "12",
-                "isCompleted": true
-              }
-            ]
-          },
-          {
-            "name": "Wznosy bokiem z linką lub hantlem RIR0",
-            "notes": "mocno przepalilem ale nie wszystkie poprawne wiec mozna dolozyc powtórzen ale chyba nie az tyle",
-            "targetSets": 3,
-            "targetReps": 8,
-            "targetWeight": 6,
-            "sets": [
-              {
-                "reps": "12",
-                "weight": "6",
-                "isCompleted": true
-              },
-              {
-                "reps": "12",
-                "weight": "6",
-                "isCompleted": true
-              },
-              {
-                "reps": "12",
-                "weight": "6",
-                "isCompleted": true
-              }
-            ]
-          },
-          {
-            "name": "Uginanie przedramion hantlami stojąc RIR0",
-            "notes": "Przetestowalem na siedząco zeby nie bujac tlowiem. Efekty jak widac. nie to ze mi sie nie chcialo tylko nie dalo sie wiecej",
-            "targetSets": 3,
-            "targetReps": 12,
-            "targetWeight": 12,
-            "sets": [
-              {
-                "reps": "10",
-                "weight": "12",
-                "isCompleted": true
-              },
-              {
-                "reps": "9",
-                "weight": "12",
-                "isCompleted": true
-              },
-              {
-                "reps": "9",
-                "weight": "12",
-                "isCompleted": true
-              }
-            ]
-          },
-          {
-            "name": "Prostowanie ramion na wyciągu górnym RIR0",
-            "notes": "trzeba bedzie dolozyc powtórzen",
-            "targetSets": 3,
-            "targetReps": 8,
-            "targetWeight": 22,
-            "sets": [
-              {
-                "reps": "8",
-                "weight": "22",
-                "isCompleted": true
-              },
-              {
-                "reps": "10",
-                "weight": "22",
-                "isCompleted": true
-              },
-              {
-                "reps": "12",
-                "weight": "22",
-                "isCompleted": true
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "1797357876387",
-        "timestamp": 1797357876387,
-        "date": "15.12.2026",
-        "planName": "test",
-        "exercises": [
-          {
-            "name": "test",
-            "notes": "hahahah",
-            "targetSets": 3,
-            "targetReps": 2,
-            "targetWeight": "10",
-            "sets": [
-              {
-                "reps": "2",
-                "weight": "10",
-                "isCompleted": true
-              },
-              {
-                "reps": "2",
-                "weight": "10",
-                "isCompleted": true
-              },
-              {
-                "reps": "2",
-                "weight": "10",
-                "isCompleted": true
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "1797358084010",
-        "timestamp": 1797358084010,
-        "date": "15.12.2026",
-        "planName": "test",
-        "exercises": [
-          {
-            "name": "test",
-            "notes": "tatatatat",
-            "targetSets": 3,
-            "targetReps": 2,
-            "targetWeight": "10",
-            "sets": [
-              {
-                "reps": "2",
-                "weight": "10",
-                "isCompleted": true
-              },
-              {
-                "reps": "2",
-                "weight": "10",
-                "isCompleted": true
-              },
-              {
-                "reps": "2",
-                "weight": "10",
                 "isCompleted": true
               }
             ]
