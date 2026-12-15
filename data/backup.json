@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-15T18:24:10.025Z",
+  "exportedAt": "2026-12-15T18:24:30.566Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -285,7 +285,7 @@
             "targetWeight": 30,
             "sets": 3,
             "reps": 19,
-            "exerciseType": "compound",
+            "exerciseType": "isolated",
             "equipmentId": "machine_single"
           },
           {
@@ -294,7 +294,8 @@
             "targetWeight": 22,
             "sets": 3,
             "reps": 8,
-            "exerciseType": "compound"
+            "exerciseType": "isolated",
+            "equipmentId": "machine_double"
           },
           {
             "id": "1794872384080",
