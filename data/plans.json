@@ -226,14 +226,18 @@
         "name": "Allahy na wyciągu górnym RIR0",
         "targetWeight": 37,
         "sets": 3,
-        "reps": 8
+        "reps": 8,
+        "exerciseType": "isolated",
+        "equipmentId": "machine_double"
       },
       {
         "id": "1794871710311",
         "name": "Przyciąganie drążka wyciągu dolnego RIR 1",
         "targetWeight": 37,
         "sets": 3,
-        "reps": 8
+        "reps": 8,
+        "exerciseType": "compound",
+        "equipmentId": "machine_double"
       },
       {
         "id": "1794871763808",
