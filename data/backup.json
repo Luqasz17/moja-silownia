@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-18T18:27:35.802Z",
+  "exportedAt": "2026-12-18T18:27:52.602Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -241,7 +241,7 @@
             "name": "Przyciąganie drążka wyciągu dolnego RIR 1",
             "targetWeight": 37,
             "sets": 3,
-            "reps": 8,
+            "reps": 9,
             "exerciseType": "compound",
             "equipmentId": "machine_double"
           },
@@ -250,7 +250,7 @@
             "name": "Uginanie młotkowe z hantlami stojąc RIR0",
             "targetWeight": 14,
             "sets": 3,
-            "reps": 10,
+            "reps": 11,
             "exerciseType": "isolated",
             "equipmentId": "1792496688936"
           }
