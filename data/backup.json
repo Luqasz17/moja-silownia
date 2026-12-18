@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-18T18:25:52.646Z",
+  "exportedAt": "2026-12-18T18:26:29.698Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -300,7 +300,7 @@
           {
             "id": "1794872384080",
             "name": "Allahy na wyciągu górnym RIR0",
-            "targetWeight": 37,
+            "targetWeight": 40,
             "sets": 3,
             "reps": 8,
             "exerciseType": "isolated",
