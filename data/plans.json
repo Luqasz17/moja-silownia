@@ -235,7 +235,7 @@
         "name": "Przyciąganie drążka wyciągu dolnego RIR 1",
         "targetWeight": 37,
         "sets": 3,
-        "reps": 8,
+        "reps": 9,
         "exerciseType": "compound",
         "equipmentId": "machine_double"
       },
@@ -244,7 +244,7 @@
         "name": "Uginanie młotkowe z hantlami stojąc RIR0",
         "targetWeight": 14,
         "sets": 3,
-        "reps": 10,
+        "reps": 11,
         "exerciseType": "isolated",
         "equipmentId": "1792496688936"
       }
