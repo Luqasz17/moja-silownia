@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-18T18:26:51.733Z",
+  "exportedAt": "2026-12-18T18:27:18.109Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -211,10 +211,10 @@
           },
           {
             "id": "1794871625976",
-            "name": "Wyciskanie francuskie hantlami na ławce płaskiej RIR1",
+            "name": "Wyciskanie francuskie hantlami RIR1",
             "targetWeight": 14,
             "sets": 3,
-            "reps": 11,
+            "reps": 12,
             "exerciseType": "isolated",
             "equipmentId": "1792496688936"
           },
