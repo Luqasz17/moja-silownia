@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-18T18:27:18.109Z",
+  "exportedAt": "2026-12-18T18:27:35.802Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -221,9 +221,9 @@
           {
             "id": "1794871544412",
             "name": "Face Pull na wyciągu górnym RIR0",
-            "targetWeight": 15,
+            "targetWeight": 20,
             "sets": 3,
-            "reps": 12,
+            "reps": 8,
             "exerciseType": "isolated",
             "equipmentId": "machine_double"
           },
