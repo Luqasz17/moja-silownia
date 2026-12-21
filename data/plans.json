@@ -174,7 +174,7 @@
         "name": "Prostowanie ramion na wyciągu górnym RIR0",
         "targetWeight": 22,
         "sets": 3,
-        "reps": 10,
+        "reps": 12,
         "exerciseType": "isolated",
         "equipmentId": "machine_double"
       }
@@ -224,7 +224,7 @@
       {
         "id": "1794871833987",
         "name": "Allahy na wyciągu górnym RIR0",
-        "targetWeight": 37,
+        "targetWeight": 40,
         "sets": 3,
         "reps": 8,
         "exerciseType": "isolated",
