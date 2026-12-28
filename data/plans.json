@@ -117,26 +117,26 @@
     "exercises": [
       {
         "id": "1794870995201",
-        "name": "Wyciskanie sztangi płasko z pauzą RIR2",
-        "targetWeight": 52,
+        "name": "Wyciskanie sztangi płasko z pauzą (6-8)",
+        "targetWeight": 57,
         "sets": 3,
-        "reps": 11,
+        "reps": 8,
         "exerciseType": "compound",
         "equipmentId": "1792496681666"
       },
       {
         "id": "1794871218599",
-        "name": "Przysiady bułgarskie z hantlami RIR2",
-        "targetWeight": 20,
-        "sets": 4,
+        "name": "Przysiady ze sztangą (6-10)",
+        "targetWeight": 50,
+        "sets": 3,
         "reps": 10,
         "exerciseType": "compound",
-        "equipmentId": "1792496688936"
+        "equipmentId": "1792496681666"
       },
       {
         "id": "1794871157347",
-        "name": "Ściąganie na górnym szeroko RIR1",
-        "targetWeight": 40,
+        "name": "Ściąganie na górnym szeroko (8-10)",
+        "targetWeight": 42,
         "sets": 3,
         "reps": 10,
         "exerciseType": "compound",
@@ -144,36 +144,27 @@
       },
       {
         "id": "1794871044821",
-        "name": "Rozpiętki z hantlami płasko RIR0",
-        "targetWeight": 14,
+        "name": "Allahy (10-15)",
+        "targetWeight": 35,
         "sets": 3,
-        "reps": 11,
+        "reps": 15,
         "exerciseType": "isolated",
         "equipmentId": "1792496688936"
       },
       {
         "id": "1794871264463",
-        "name": "Wznosy bokiem z linką lub hantlem RIR0",
+        "name": "Wznosy bokiem (12-15)",
         "targetWeight": 6,
         "sets": 3,
-        "reps": 12,
+        "reps": 15,
         "exerciseType": "isolated",
         "equipmentId": "1792496688936"
       },
       {
         "id": "1794871304156",
-        "name": "Uginanie przedramion hantlami siedząc RIR0",
-        "targetWeight": 12,
-        "sets": 3,
-        "reps": 10,
-        "exerciseType": "isolated",
-        "equipmentId": "1792496688936"
-      },
-      {
-        "id": "1794871348469",
-        "name": "Prostowanie ramion na wyciągu górnym RIR0",
-        "targetWeight": 22,
-        "sets": 3,
+        "name": "Uginanie z drążkiem wyciągu (10-12)",
+        "targetWeight": 20,
+        "sets": 2,
         "reps": 12,
         "exerciseType": "isolated",
         "equipmentId": "machine_double"
@@ -187,66 +178,57 @@
     "exercises": [
       {
         "id": "1794871663237",
-        "name": "Rumuński martwy ciąg RIR2",
-        "targetWeight": 59,
-        "sets": 4,
-        "reps": 9,
+        "name": "Rumuński martwy ciąg (6-10)",
+        "targetWeight": 64,
+        "sets": 3,
+        "reps": 10,
         "exerciseType": "compound",
         "equipmentId": "1792496681666"
       },
       {
         "id": "1794871496187",
-        "name": "Wyciskanie hantli na ławce + 30* RIR1",
+        "name": "Wyciskanie hantli na ławce + 30* (8-12)",
         "targetWeight": 22,
         "sets": 3,
-        "reps": 9,
+        "reps": 12,
         "exerciseType": "compound",
         "equipmentId": "1792496688936"
       },
       {
         "id": "1794871625976",
-        "name": "Wyciskanie francuskie hantlami RIR1",
-        "targetWeight": 14,
-        "sets": 3,
-        "reps": 12,
-        "exerciseType": "isolated",
-        "equipmentId": "1792496688936"
-      },
-      {
-        "id": "1794871544412",
-        "name": "Face Pull na wyciągu górnym RIR0",
-        "targetWeight": 20,
-        "sets": 3,
-        "reps": 8,
-        "exerciseType": "isolated",
-        "equipmentId": "machine_double"
-      },
-      {
-        "id": "1794871833987",
-        "name": "Allahy na wyciągu górnym RIR0",
+        "name": "Wyprosty nóg (10-15)",
         "targetWeight": 40,
         "sets": 3,
-        "reps": 8,
+        "reps": 15,
         "exerciseType": "isolated",
-        "equipmentId": "machine_double"
+        "equipmentId": "machine_single"
       },
       {
         "id": "1794871710311",
-        "name": "Przyciąganie drążka wyciągu dolnego RIR 1",
+        "name": "Przyciąganie drążka wyciągu dolnego (8-12)",
         "targetWeight": 37,
         "sets": 3,
-        "reps": 9,
+        "reps": 12,
         "exerciseType": "compound",
         "equipmentId": "machine_double"
       },
       {
-        "id": "1794871763808",
-        "name": "Uginanie młotkowe z hantlami stojąc RIR0",
-        "targetWeight": 14,
+        "id": "1794871544412",
+        "name": "Face Pull na wyciągu górnym (12-15)",
+        "targetWeight": 20,
         "sets": 3,
-        "reps": 11,
+        "reps": 15,
         "exerciseType": "isolated",
-        "equipmentId": "1792496688936"
+        "equipmentId": "machine_double"
+      },
+      {
+        "id": "1794871763808",
+        "name": "Prostowanie na wyciągu (10-12)",
+        "targetWeight": 22,
+        "sets": 2,
+        "reps": 12,
+        "exerciseType": "isolated",
+        "equipmentId": "machine_double"
       }
     ],
     "isHidden": false
@@ -257,66 +239,66 @@
     "exercises": [
       {
         "id": "1794871993658",
-        "name": "Wyciskanie sztangi płasko z pauzą RIR2",
-        "targetWeight": 52,
+        "name": "Wyciskanie hantli płasko (8-10)",
+        "targetWeight": 24,
         "sets": 3,
-        "reps": 11,
+        "reps": 10,
         "exerciseType": "compound",
-        "equipmentId": "1792496681666"
+        "equipmentId": "1792496688936"
       },
       {
         "id": "1794872071855",
-        "name": "Ściąganie na górnym wąsko podchwytem RIR1",
-        "targetWeight": 40,
+        "name": "Ściąganie na górnym wąsko podchwyt (8-12)",
+        "targetWeight": 42,
         "sets": 3,
-        "reps": 11,
+        "reps": 12,
         "exerciseType": "compound",
         "equipmentId": "machine_double"
       },
       {
-        "id": "1794872161532",
-        "name": "Wyprosty nóg na maszynie RIR0",
-        "targetWeight": 30,
+        "id": "1798484869652",
+        "name": "Rozpiętki z hantlami płasko (10-12)",
+        "targetWeight": "14",
         "sets": 3,
-        "reps": 20,
+        "reps": 12,
+        "exerciseType": "isolated",
+        "equipmentId": "1792496688936"
+      },
+      {
+        "id": "1798484929808",
+        "name": "Wznosy bokiem (12-15)",
+        "targetWeight": "6",
+        "sets": 3,
+        "reps": 15,
+        "exerciseType": "isolated",
+        "equipmentId": "1792496688936"
+      },
+      {
+        "id": "1798485021170",
+        "name": "Uginanie młotkowe z hantlami (10-12)",
+        "targetWeight": "14",
+        "sets": 2,
+        "reps": 12,
+        "exerciseType": "isolated",
+        "equipmentId": "1792496688936"
+      },
+      {
+        "id": "1798485065366",
+        "name": "Wyciskanie francuskie hantlami (10-12)",
+        "targetWeight": "14",
+        "sets": 2,
+        "reps": 12,
+        "exerciseType": "isolated",
+        "equipmentId": "1792496688936"
+      },
+      {
+        "id": "1798485124491",
+        "name": "Dead bug (8-10)",
+        "targetWeight": "0",
+        "sets": 3,
+        "reps": 10,
         "exerciseType": "isolated",
         "equipmentId": "machine_single"
-      },
-      {
-        "id": "1794872332216",
-        "name": "Prostowanie ramion na wyciągu górnym RIR0",
-        "targetWeight": 22,
-        "sets": 3,
-        "reps": 10,
-        "exerciseType": "isolated",
-        "equipmentId": "machine_double"
-      },
-      {
-        "id": "1794872384080",
-        "name": "Allahy na wyciągu górnym RIR0",
-        "targetWeight": 40,
-        "sets": 3,
-        "reps": 8,
-        "exerciseType": "isolated",
-        "equipmentId": "machine_double"
-      },
-      {
-        "id": "1794872282278",
-        "name": "Uginanie ramion z drążkiem wyciągu RIR0",
-        "targetWeight": 20,
-        "sets": 3,
-        "reps": 10,
-        "exerciseType": "isolated",
-        "equipmentId": "machine_double"
-      },
-      {
-        "id": "1794872207795",
-        "name": "Wznosy bokiem z linką lub hantlem RIR0",
-        "targetWeight": 7,
-        "sets": 3,
-        "reps": 8,
-        "exerciseType": "isolated",
-        "equipmentId": "machine_double"
       }
     ],
     "isHidden": false
