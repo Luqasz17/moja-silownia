@@ -312,9 +312,9 @@
       {
         "id": "1794872207795",
         "name": "Wznosy bokiem z linką lub hantlem RIR0",
-        "targetWeight": 6,
+        "targetWeight": 7,
         "sets": 3,
-        "reps": 10,
+        "reps": 8,
         "exerciseType": "isolated",
         "equipmentId": "machine_double"
       }
