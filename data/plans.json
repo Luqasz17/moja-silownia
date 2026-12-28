@@ -138,7 +138,7 @@
         "name": "Ściąganie na górnym szeroko RIR1",
         "targetWeight": 40,
         "sets": 3,
-        "reps": 9,
+        "reps": 10,
         "exerciseType": "compound",
         "equipmentId": "machine_double"
       },
