@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-28T15:34:43.638Z",
+  "exportedAt": "2026-12-28T15:35:02.077Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -318,9 +318,9 @@
           {
             "id": "1794872207795",
             "name": "Wznosy bokiem z linką lub hantlem RIR0",
-            "targetWeight": 6,
+            "targetWeight": 7,
             "sets": 3,
-            "reps": 10,
+            "reps": 8,
             "exerciseType": "isolated",
             "equipmentId": "machine_double"
           }
