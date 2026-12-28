@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-21T15:44:20.972Z",
+  "exportedAt": "2026-12-28T15:27:19.661Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -4083,6 +4083,192 @@
               {
                 "reps": "12",
                 "weight": "6",
+                "isCompleted": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1798471622600",
+        "timestamp": 1798471622600,
+        "date": "28.12.2026",
+        "planName": "FBW A",
+        "exercises": [
+          {
+            "name": "Wyciskanie sztangi płasko z pauzą RIR2",
+            "notes": "nie udało mi się 11 w trzeciej serii wiec zrobilem 7 i w następnej 6 czyli te 4 brakujące i 2 jakby zapasu",
+            "targetSets": 3,
+            "targetReps": 11,
+            "targetWeight": 52,
+            "sets": [
+              {
+                "reps": "11",
+                "weight": "52",
+                "isCompleted": true
+              },
+              {
+                "reps": "11",
+                "weight": "52",
+                "isCompleted": true
+              },
+              {
+                "reps": "7",
+                "weight": "52",
+                "isCompleted": true
+              },
+              {
+                "reps": "6",
+                "weight": "52",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Przysiady bułgarskie z hantlami RIR2",
+            "notes": "przy tym ćwiczeniu tetno skacze do ponad 160 bpm ale udalo się wszystkie zrobic raczej bez zapasu",
+            "targetSets": 4,
+            "targetReps": 10,
+            "targetWeight": 20,
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "20",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Ściąganie na górnym szeroko RIR1",
+            "notes": "jedno zapasu było akurat ",
+            "targetSets": 3,
+            "targetReps": 9,
+            "targetWeight": 40,
+            "sets": [
+              {
+                "reps": "9",
+                "weight": "40",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "40",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "40",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Rozpiętki z hantlami płasko RIR0",
+            "notes": "ostatnia na zero a tam 11 na 10 czyli dokładamy powtórzen",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": 14,
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "14",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "14",
+                "isCompleted": true
+              },
+              {
+                "reps": "11",
+                "weight": "14",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Wznosy bokiem z linką lub hantlem RIR0",
+            "notes": "na zero",
+            "targetSets": 3,
+            "targetReps": 12,
+            "targetWeight": 6,
+            "sets": [
+              {
+                "reps": "12",
+                "weight": "6",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "6",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "6",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Uginanie przedramion hantlami siedząc RIR0",
+            "notes": "ostatnia seria te 10 rep to do polowy uginajac bo dalej nie  moglem",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": 12,
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "12",
+                "isCompleted": true
+              },
+              {
+                "reps": "8",
+                "weight": "12",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "12",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Prostowanie ramion na wyciągu górnym RIR0",
+            "notes": "zmieniłem na uchwyt sznurowy bo w końcu go dostalem i chyba technika teraz bardziej prawidlowa bo i powtórzen sporo mniej",
+            "targetSets": 3,
+            "targetReps": 12,
+            "targetWeight": 22,
+            "sets": [
+              {
+                "reps": "12",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "20",
                 "isCompleted": true
               }
             ]
