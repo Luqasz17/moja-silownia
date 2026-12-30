@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-30T18:11:04.363Z",
+  "exportedAt": "2026-12-30T18:11:32.221Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -135,14 +135,14 @@
             "name": "Przysiady ze sztangą (6-10)",
             "targetWeight": 50,
             "sets": 3,
-            "reps": 10,
+            "reps": 8,
             "exerciseType": "compound",
             "equipmentId": "1792496681666"
           },
           {
             "id": "1794871157347",
             "name": "Ściąganie na górnym szeroko (8-10)",
-            "targetWeight": 42,
+            "targetWeight": 40,
             "sets": 3,
             "reps": 10,
             "exerciseType": "compound",
