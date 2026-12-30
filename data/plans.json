@@ -156,7 +156,7 @@
         "name": "Wznosy bokiem (12-15)",
         "targetWeight": 6,
         "sets": 3,
-        "reps": 15,
+        "reps": 13,
         "exerciseType": "isolated",
         "equipmentId": "1792496688936"
       },
@@ -165,7 +165,7 @@
         "name": "Uginanie z drążkiem wyciągu (10-12)",
         "targetWeight": 20,
         "sets": 2,
-        "reps": 12,
+        "reps": 11,
         "exerciseType": "isolated",
         "equipmentId": "machine_double"
       }
