@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-30T18:13:37.593Z",
+  "exportedAt": "2026-12-30T18:13:49.634Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -232,7 +232,7 @@
             "name": "Prostowanie na wyciągu (10-12)",
             "targetWeight": 22,
             "sets": 2,
-            "reps": 12,
+            "reps": 11,
             "exerciseType": "isolated",
             "equipmentId": "machine_double"
           }
