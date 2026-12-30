@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-30T18:13:49.634Z",
+  "exportedAt": "2026-12-30T18:14:16.782Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -300,9 +300,9 @@
           {
             "id": "1798485124491",
             "name": "Dead bug (8-10)",
-            "targetWeight": "0",
+            "targetWeight": 0,
             "sets": 3,
-            "reps": 10,
+            "reps": 8,
             "exerciseType": "isolated",
             "equipmentId": "machine_single"
           }
