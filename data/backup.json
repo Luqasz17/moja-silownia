@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-30T18:09:44.336Z",
+  "exportedAt": "2026-12-30T18:10:07.094Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -264,9 +264,9 @@
           {
             "id": "1798484869652",
             "name": "Rozpiętki z hantlami płasko (10-12)",
-            "targetWeight": "14",
+            "targetWeight": 14,
             "sets": 3,
-            "reps": 12,
+            "reps": 11,
             "exerciseType": "isolated",
             "equipmentId": "1792496688936"
           },
