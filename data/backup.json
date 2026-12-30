@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-30T18:11:32.221Z",
+  "exportedAt": "2026-12-30T18:11:44.974Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -153,7 +153,7 @@
             "name": "Allahy (10-15)",
             "targetWeight": 35,
             "sets": 3,
-            "reps": 15,
+            "reps": 13,
             "exerciseType": "isolated",
             "equipmentId": "1792496688936"
           },
