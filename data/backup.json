@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-30T18:10:19.504Z",
+  "exportedAt": "2026-12-30T18:10:34.228Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -282,9 +282,9 @@
           {
             "id": "1798485021170",
             "name": "Uginanie młotkowe z hantlami (10-12)",
-            "targetWeight": "14",
+            "targetWeight": 14,
             "sets": 2,
-            "reps": 12,
+            "reps": 11,
             "exerciseType": "isolated",
             "equipmentId": "1792496688936"
           },
