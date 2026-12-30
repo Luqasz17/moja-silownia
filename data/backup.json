@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-30T18:10:34.228Z",
+  "exportedAt": "2026-12-30T18:11:04.363Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -126,7 +126,7 @@
             "name": "Wyciskanie sztangi płasko z pauzą (6-8)",
             "targetWeight": 57,
             "sets": 3,
-            "reps": 8,
+            "reps": 7,
             "exerciseType": "compound",
             "equipmentId": "1792496681666"
           },
