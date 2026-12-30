@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-30T18:12:03.284Z",
+  "exportedAt": "2026-12-30T18:12:26.677Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -185,7 +185,7 @@
           {
             "id": "1794871663237",
             "name": "Rumuński martwy ciąg (6-10)",
-            "targetWeight": 64,
+            "targetWeight": 62,
             "sets": 3,
             "reps": 10,
             "exerciseType": "compound",
