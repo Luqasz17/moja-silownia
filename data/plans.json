@@ -190,16 +190,16 @@
         "name": "Wyciskanie hantli na ławce + 30* (8-12)",
         "targetWeight": 22,
         "sets": 3,
-        "reps": 12,
+        "reps": 9,
         "exerciseType": "compound",
         "equipmentId": "1792496688936"
       },
       {
         "id": "1794871625976",
-        "name": "Wyprosty nóg (10-15)",
-        "targetWeight": 40,
+        "name": "Wyprosty nóg jednonóż (10-15)",
+        "targetWeight": 21.5,
         "sets": 3,
-        "reps": 15,
+        "reps": 12,
         "exerciseType": "isolated",
         "equipmentId": "machine_single"
       },
