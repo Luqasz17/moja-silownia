@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-30T17:42:27.972Z",
+  "exportedAt": "2026-12-30T18:09:44.336Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -248,7 +248,7 @@
             "name": "Wyciskanie hantli płasko (8-10)",
             "targetWeight": 24,
             "sets": 3,
-            "reps": 10,
+            "reps": 8,
             "exerciseType": "compound",
             "equipmentId": "1792496688936"
           },
