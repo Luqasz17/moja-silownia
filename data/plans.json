@@ -226,7 +226,7 @@
         "name": "Prostowanie na wyciągu (10-12)",
         "targetWeight": 22,
         "sets": 2,
-        "reps": 12,
+        "reps": 11,
         "exerciseType": "isolated",
         "equipmentId": "machine_double"
       }
