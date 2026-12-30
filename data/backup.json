@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-30T18:13:06.830Z",
+  "exportedAt": "2026-12-30T18:13:37.593Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -221,9 +221,9 @@
           {
             "id": "1794871544412",
             "name": "Face Pull na wyciągu górnym (12-15)",
-            "targetWeight": 20,
+            "targetWeight": 16,
             "sets": 3,
-            "reps": 15,
+            "reps": 12,
             "exerciseType": "isolated",
             "equipmentId": "machine_double"
           },
