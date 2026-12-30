@@ -258,9 +258,9 @@
       {
         "id": "1798484869652",
         "name": "Rozpiętki z hantlami płasko (10-12)",
-        "targetWeight": "14",
+        "targetWeight": 14,
         "sets": 3,
-        "reps": 12,
+        "reps": 11,
         "exerciseType": "isolated",
         "equipmentId": "1792496688936"
       },
