@@ -276,9 +276,9 @@
       {
         "id": "1798485021170",
         "name": "Uginanie młotkowe z hantlami (10-12)",
-        "targetWeight": "14",
+        "targetWeight": 14,
         "sets": 2,
-        "reps": 12,
+        "reps": 11,
         "exerciseType": "isolated",
         "equipmentId": "1792496688936"
       },
