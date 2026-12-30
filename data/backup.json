@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "exportedAt": "2026-12-28T19:42:30.983Z",
+  "exportedAt": "2026-12-30T17:42:27.972Z",
   "owner": "Luqasz17",
   "repo": "moja-silownia",
   "data": {
@@ -4251,6 +4251,153 @@
               {
                 "reps": "9",
                 "weight": "20",
+                "isCompleted": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1798652534361",
+        "timestamp": 1798652534361,
+        "date": "30.12.2026",
+        "planName": "FBW B",
+        "exercises": [
+          {
+            "name": "Rumuński martwy ciąg (6-10)",
+            "notes": "Mieszczą mi się tylko 4 talerze na stronę dlatego tylko 62 zamiast 64kg. Te 10 powtorzen bylo max bo juz mi sie wyślizgiwała sztanga z rąk mimo specjalnego sprzętu.",
+            "targetSets": 3,
+            "targetReps": 10,
+            "targetWeight": 64,
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "62",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "62",
+                "isCompleted": true
+              },
+              {
+                "reps": "10",
+                "weight": "62",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Wyciskanie hantli na ławce + 30* (8-12)",
+            "notes": "Odcinka niestety",
+            "targetSets": 3,
+            "targetReps": 12,
+            "targetWeight": 22,
+            "sets": [
+              {
+                "reps": "10",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "8",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "7",
+                "weight": "22",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Wyprosty nóg (10-15)",
+            "notes": "Mieszczą mi się maksymalnie 3 talerze więc robię jednonóż. Na dwie by było 40 ale nie jestem pewien czy tak to dokładnie działa. Z zapasem",
+            "targetSets": 3,
+            "targetReps": 15,
+            "targetWeight": 40,
+            "sets": [
+              {
+                "reps": "15",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "15",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "15",
+                "weight": "20",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Przyciąganie drążka wyciągu dolnego (8-12)",
+            "notes": "nie mam pojęcia czy dobrze robie ale jak tak to z zapasem",
+            "targetSets": 3,
+            "targetReps": 12,
+            "targetWeight": 37,
+            "sets": [
+              {
+                "reps": "12",
+                "weight": "37",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "37",
+                "isCompleted": true
+              },
+              {
+                "reps": "12",
+                "weight": "37",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Face Pull na wyciągu górnym (12-15)",
+            "notes": "wydaje mi sie ze nie poprawnie technicznie to robie, strasznie sie bujam caly, winny najpewniej za duży ciezar",
+            "targetSets": 3,
+            "targetReps": 15,
+            "targetWeight": 20,
+            "sets": [
+              {
+                "reps": "15",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "14",
+                "weight": "20",
+                "isCompleted": true
+              },
+              {
+                "reps": "14",
+                "weight": "20",
+                "isCompleted": true
+              }
+            ]
+          },
+          {
+            "name": "Prostowanie na wyciągu (10-12)",
+            "notes": "odcielo",
+            "targetSets": 2,
+            "targetReps": 12,
+            "targetWeight": 22,
+            "sets": [
+              {
+                "reps": "12",
+                "weight": "22",
+                "isCompleted": true
+              },
+              {
+                "reps": "9",
+                "weight": "22",
                 "isCompleted": true
               }
             ]
